@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS CORE - Admin Terminal v4.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --admin-red: #ff3e3e;
+            --admin-red-glow: rgba(255, 62, 62, 0.4);
+            --admin-bg: #050507;
+            --panel-bg: rgba(15, 15, 20, 0.7);
+        }
+
+        body {
+            background: var(--admin-bg);
+            color: #e2e8f0;
+            overflow-x: hidden;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .admin-sidebar {
+            width: 280px;
+            background: rgba(10, 10, 15, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid rgba(255, 62, 62, 0.1);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            z-index: 100;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .admin-content {
+            margin-left: 280px;
+            padding: 40px;
+            min-height: 100vh;
+            background: radial-gradient(circle at top right, rgba(255, 62, 62, 0.05), transparent);
+        }
+
+        .stat-card {
+            background: var(--panel-bg);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(255, 62, 62, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 62, 62, 0.03), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .stat-card:hover::after {
+            transform: translateX(100%);
+        }
+
+        .admin-nav-item {
+            padding: 16px 24px;
+            border-radius: 16px;
+            margin: 4px 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #64748b;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .admin-nav-item:hover {
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .admin-nav-item.active {
+            color: var(--admin-red);
+            background: rgba(255, 62, 62, 0.08);
+            border-color: rgba(255, 62, 62, 0.15);
+            box-shadow: inset 0 0 20px rgba(255, 62, 62, 0.05);
+        }
+
+        .cyber-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 8px;
+        }
+
+        .cyber-table tr {
+            background: rgba(255, 255, 255, 0.02);
+            transition: all 0.2s ease;
+        }
+
+        .cyber-table tr:hover {
+            background: rgba(255, 255, 255, 0.04);
+            transform: scale(1.002);
+        }
+
+        .cyber-table td {
+            padding: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .cyber-table td:first-child { border-left: 1px solid rgba(255, 255, 255, 0.02); border-radius: 12px 0 0 12px; }
+        .cyber-table td:last-child { border-right: 1px solid rgba(255, 255, 255, 0.02); border-radius: 0 12px 12px 0; }
+
+        .role-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 9px;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .badge-creator { background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2); }
+        .badge-admin { background: rgba(249, 115, 22, 0.1); color: #f97316; border: 1px solid rgba(249, 115, 22, 0.2); }
+        .badge-mod { background: rgba(168, 85, 247, 0.1); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.2); }
+        .badge-vip { background: rgba(234, 179, 8, 0.1); color: #eab308; border: 1px solid rgba(234, 179, 8, 0.2); }
+        .badge-premium { background: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .badge-user { background: rgba(59, 130, 246, 0.1); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.2); }
+
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255, 62, 62, 0.2); border-radius: 10px; }
+
+        .btn-premium {
+            background: linear-gradient(45deg, var(--admin-red), #ff6b6b);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 62, 62, 0.3);
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 62, 62, 0.4);
+            filter: brightness(1.1);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeIn { animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    </style>
+</head>
+<body class="custom-scrollbar">
+    <div id="nexus-notifications" class="fixed top-6 right-6 z-[2000] flex flex-col gap-3"></div>
+
+    <!-- Admin Sidebar -->
+    <aside class="admin-sidebar">
+        <div class="p-8 mb-8">
+            <div class="flex items-center gap-4 mb-2">
+                <div class="w-10 h-10 rounded-xl bg-red-600 flex items-center justify-center shadow-[0_0_20px_rgba(220,38,38,0.5)]">
+                    <i class="fas fa-shield-alt text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-black font-orbitron text-lg tracking-tighter text-white">NEXUS<span class="text-red-600">CORE</span></h1>
+                    <p class="text-[8px] font-orbitron text-gray-500 tracking-[0.3em] uppercase">Terminal Admin v4.0</p>
+                </div>
+            </div>
+        </div>
+
+        <nav class="space-y-1">
+            <div onclick="switchAdminTab('users')" id="tab-users" class="admin-nav-item active">
+                <i class="fas fa-users-cog w-5"></i>
+                <span>UNITÉS & ACCÈS</span>
+            </div>
+            <div onclick="switchAdminTab('dashboard')" id="tab-dashboard" class="admin-nav-item">
+                <i class="fas fa-chart-pie w-5"></i>
+                <span>ANALYTICS LIVE</span>
+            </div>
+            <div onclick="switchAdminTab('logs')" id="tab-logs" class="admin-nav-item">
+                <i class="fas fa-terminal w-5"></i>
+                <span>JOURNAL MATRICE</span>
+            </div>
+            <div onclick="switchAdminTab('security')" id="tab-security" class="admin-nav-item">
+                <i class="fas fa-user-shield w-5"></i>
+                <span>SÉCURITÉ IA</span>
+            </div>
+            <div class="pt-8 px-8 pb-4">
+                <p class="text-[8px] font-orbitron text-gray-600 tracking-widest uppercase mb-4">Commandes Globales</p>
+                <div class="space-y-2">
+                    <button onclick="clearChat()" class="w-full text-left p-3 rounded-lg text-[9px] font-orbitron text-red-400 hover:bg-red-500/10 transition-all">
+                        <i class="fas fa-eraser mr-2"></i> WIPE GLOBAL CHAT
+                    </button>
+                    <button onclick="maintenanceMode()" class="w-full text-left p-3 rounded-lg text-[9px] font-orbitron text-orange-400 hover:bg-orange-500/10 transition-all">
+                        <i class="fas fa-power-off mr-2"></i> MAINTENANCE MODE
+                    </button>
+                    <button onclick="purgeStorage()" class="w-full text-left p-3 rounded-lg text-[9px] font-orbitron text-red-600 hover:bg-red-600/10 transition-all">
+                        <i class="fas fa-trash-alt mr-2"></i> PURGE STORAGE CRITIQUE
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="absolute bottom-0 left-0 w-full p-8 border-t border-white/5">
+            <button onclick="window.location.href='chat.html'" class="w-full py-4 rounded-xl bg-white/5 hover:bg-white/10 text-white font-orbitron text-[10px] transition-all flex items-center justify-center gap-3">
+                <i class="fas fa-arrow-left"></i> QUITTER LE CORE
+            </button>
+        </div>
+    </aside>
+
+    <main class="admin-content">
+        <header class="flex items-center justify-between mb-12">
+            <div>
+                <h2 id="page-title" class="text-3xl font-black font-orbitron text-white uppercase tracking-tighter">Unités & Accès</h2>
+                <p id="page-subtitle" class="text-xs text-gray-500 font-medium">Contrôle granulaire des identités connectées au Nexus.</p>
+            </div>
+            <div class="flex items-center gap-6">
+                <div class="text-right">
+                    <p class="text-[10px] font-orbitron text-gray-500 uppercase">Status du Core</p>
+                    <div class="flex items-center gap-2 justify-end">
+                        <span class="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_10px_rgba(16,185,129,0.5)]"></span>
+                        <span class="text-xs font-bold text-white uppercase">Liaison Optimale</span>
+                    </div>
+                </div>
+                <img id="admin-avatar" src="" class="w-12 h-12 rounded-2xl border border-red-600/30 shadow-[0_0_15px_rgba(220,38,38,0.2)] object-cover">
+            </div>
+        </header>
+
+        <div id="content-users" class="admin-tab-content space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-blue-500/10 flex items-center justify-center text-blue-500"><i class="fas fa-users"></i></div>
+                        <span class="text-[10px] font-orbitron text-blue-500">UNITÉS</span>
+                    </div>
+                    <h4 class="text-2xl font-black font-orbitron text-white" id="total-users">0</h4>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center text-yellow-500"><i class="fas fa-coins"></i></div>
+                        <span class="text-[10px] font-orbitron text-yellow-500">COINS</span>
+                    </div>
+                    <h4 class="text-2xl font-black font-orbitron text-white" id="total-coins">0</h4>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-500"><i class="fas fa-comment-dots"></i></div>
+                        <span class="text-[10px] font-orbitron text-red-500">MESSAGES</span>
+                    </div>
+                    <h4 class="text-2xl font-black font-orbitron text-white" id="total-messages">0</h4>
+                </div>
+                <div class="stat-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-500/10 flex items-center justify-center text-purple-500"><i class="fas fa-hdd"></i></div>
+                        <span class="text-[10px] font-orbitron text-purple-500">STOCKAGE</span>
+                    </div>
+                    <h4 class="text-2xl font-black font-orbitron text-white" id="storage-usage">0%</h4>
+                </div>
+            </div>
+
+            <div class="stat-card p-0">
+                <div class="p-8 border-b border-white/5 flex items-center justify-between">
+                    <div class="flex items-center gap-4 bg-black/40 border border-white/5 px-6 py-3 rounded-2xl w-full max-w-md">
+                        <i class="fas fa-search text-gray-600"></i>
+                        <input type="text" id="user-search" oninput="renderAdmin()" placeholder="RECHERCHER UNE UNITÉ..." class="bg-transparent border-none outline-none text-white font-orbitron text-xs w-full">
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="giveGlobalCoins(100)" class="btn-premium !bg-yellow-600/20 !border !border-yellow-600/30 !text-yellow-500 shadow-none">DROP 100 COINS</button>
+                        <button onclick="resetAllXP()" class="btn-premium !bg-blue-600/20 !border !border-blue-600/30 !text-blue-500 shadow-none">RESET XP</button>
+                    </div>
+                </div>
+                <div class="p-8 overflow-x-auto">
+                    <table class="cyber-table">
+                        <thead>
+                            <tr class="text-[10px] font-orbitron text-gray-500 uppercase text-left">
+                                <th class="px-6 pb-6">Unité</th>
+                                <th class="px-6 pb-6">Progression</th>
+                                <th class="px-6 pb-6">Économie</th>
+                                <th class="px-6 pb-6">Rôle</th>
+                                <th class="px-6 pb-6 text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-dashboard" class="admin-tab-content hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="stat-card"><div class="h-80"><canvas id="messagesChart"></canvas></div></div>
+                <div class="stat-card"><div class="h-80"><canvas id="coinsChart"></canvas></div></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="stat-card"><div class="h-64"><canvas id="rolesChart"></canvas></div></div>
+                <div class="md:col-span-2 stat-card"><div id="top-xp-list" class="space-y-4"></div></div>
+            </div>
+        </div>
+
+        <div id="content-logs" class="admin-tab-content hidden space-y-8 animate-fadeIn">
+            <div class="stat-card">
+                <div class="max-h-[600px] overflow-y-auto custom-scrollbar pr-4">
+                    <table class="cyber-table">
+                        <thead><tr class="text-[10px] font-orbitron text-gray-500 uppercase text-left"><th>Time</th><th>Op</th><th>Action</th><th>Target</th><th>Details</th></tr></thead>
+                        <tbody id="logs-table-body" class="text-[11px] font-mono"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div id="content-security" class="admin-tab-content hidden space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="stat-card border-red-500/20"><div id="suspicious-ips" class="space-y-4"></div></div>
+                <div class="stat-card border-cyan-500/20"><div id="ai-logs-list" class="space-y-3"></div></div>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script>
+        let charts = {};
+        function checkAdmin() {
+            const user = Auth.getCurrentUser();
+            if (!user || !user.isAdmin) { window.location.href = 'index.html'; return; }
+            document.getElementById('admin-avatar').src = user.avatar || `https://ui-avatars.com/api/?name=${user.username}`;
+        }
+
+        function switchAdminTab(tabId) {
+            document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.add('hidden'));
+            document.querySelectorAll('.admin-nav-item').forEach(t => t.classList.remove('active'));
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+            if (tabId === 'dashboard') initCharts();
+            if (tabId === 'logs') renderLogs();
+            if (tabId === 'security') renderSecurityAdmin();
+            if (tabId === 'users') renderAdmin();
+        }
+
+        function initCharts() {
+            const users = Object.values(Auth.getUsers());
+            Object.values(charts).forEach(c => c.destroy());
+            Chart.defaults.color = '#64748b';
+            Chart.defaults.font.family = 'Orbitron';
+
+            const roles = { creator: 0, admin: 0, moderator: 0, vip: 0, premium: 0, user: 0 };
+            users.forEach(u => roles[u.role || 'user']++);
+            charts.roles = new Chart(document.getElementById('rolesChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: Object.keys(roles).map(r => r.toUpperCase()),
+                    datasets: [{ data: Object.values(roles), backgroundColor: ['#eab308', '#ef4444', '#a855f7', '#3b82f6', '#10b981', '#1e293b'], borderWidth: 0 }]
+                },
+                options: { maintainAspectRatio: false, cutout: '70%', plugins: { legend: { display: false } } }
+            });
+
+            const days = Array.from({length: 7}, (_, i) => {
+                const d = new Date(); d.setDate(d.getDate() - (6-i));
+                return d.toISOString().split('T')[0];
+            });
+
+            const msgData = days.map(d => {
+                let count = 0;
+                users.forEach(u => count += (u.stats?.activity?.[d] || 0));
+                return count;
+            });
+
+            charts.messages = new Chart(document.getElementById('messagesChart'), {
+                type: 'line',
+                data: {
+                    labels: days,
+                    datasets: [{ label: 'MESSAGES', data: msgData, borderColor: '#ef4444', background: 'rgba(239, 68, 68, 0.1)', fill: true, tension: 0.4 }]
+                },
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const coinData = days.map(d => {
+                let count = 0;
+                users.forEach(u => count += (u.stats?.coinsPerDay?.[d] || 0));
+                return count;
+            });
+
+            charts.coins = new Chart(document.getElementById('coinsChart'), {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{ label: 'COINS', data: coinData, backgroundColor: '#eab308' }]
+                },
+                options: { maintainAspectRatio: false, plugins: { legend: { display: false } } }
+            });
+
+            const topXP = users.sort((a, b) => (b.xp || 0) - (a.xp || 0)).slice(0, 5);
+            document.getElementById('top-xp-list').innerHTML = topXP.map((u, i) => `
+                <div class="flex items-center justify-between p-4 bg-white/[0.02] border border-white/5 rounded-2xl">
+                    <div class="flex items-center gap-4">
+                        <span class="text-xs font-black font-orbitron text-gray-700 w-6">0${i+1}</span>
+                        <img src="${u.avatar || `https://ui-avatars.com/api/?name=${u.username}`}" class="w-10 h-10 rounded-xl border border-white/10 object-cover">
+                        <div><p class="text-xs font-bold text-white uppercase">${u.displayName || u.username}</p><p class="text-[9px] font-orbitron text-gray-600 uppercase">LVL ${u.level}</p></div>
+                    </div>
+                    <div class="text-right"><p class="text-xs font-black font-orbitron text-red-600">${u.xp} XP</p></div>
+                </div>
+            `).join('');
+        }
+
+        function renderLogs() {
+            const logs = Auth.getAdminLogs();
+            document.getElementById('logs-table-body').innerHTML = logs.map(l => `
+                <tr class="hover:bg-white/[0.01]">
+                    <td class="px-4 py-4 text-gray-600">${new Date(l.timestamp).toLocaleString()}</td>
+                    <td class="px-4 py-4 text-red-500 font-bold">@${l.admin}</td>
+                    <td class="px-4 py-4"><span class="px-2 py-1 bg-white/5 rounded text-white text-[9px] uppercase font-bold">${l.action}</span></td>
+                    <td class="px-4 py-4 text-cyan-500">@${l.target || 'CORE'}</td>
+                    <td class="px-4 py-4 text-gray-500 italic">${l.details}</td>
+                </tr>
+            `).join('');
+        }
+
+        function renderSecurityAdmin() {
+            const users = Object.values(Auth.getUsers());
+            const suspicious = users.filter(u => (u.ips?.length > 3) || u.isBanned);
+            document.getElementById('suspicious-ips').innerHTML = suspicious.map(u => `
+                <div class="p-5 bg-red-500/5 border border-red-500/10 rounded-2xl flex items-center justify-between group">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center text-red-500"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div><p class="text-xs font-bold text-white uppercase">${u.username}</p><p class="text-[9px] text-gray-600">${u.ips?.length || 0} IPs • ${u.devices?.length || 0} Dev</p></div>
+                    </div>
+                    <button onclick="inspectUser('${u.username}')" class="text-[9px] font-orbitron text-red-500 hover:underline uppercase">Inspecter</button>
+                </div>
+            `).join('') || '<div class="text-gray-700 text-xs italic text-center py-8">Aucune anomalie</div>';
+
+            const aiLogs = JSON.parse(localStorage.getItem('nexus_ai_logs') || '[]');
+            document.getElementById('ai-logs-list').innerHTML = aiLogs.map(l => `
+                <div class="p-4 bg-black/40 border border-white/5 rounded-xl text-[10px]">
+                    <div class="flex justify-between mb-2"><span class="text-cyan-500 font-bold uppercase">@${l.user}</span><span class="text-gray-600 font-mono">${new Date(l.timestamp).toLocaleTimeString()}</span></div>
+                    <p class="text-gray-400 italic mb-2">"${l.text}"</p><p class="text-[8px] text-cyan-500 uppercase font-black">${l.reason}</p>
+                </div>
+            `).join('') || '<div class="text-gray-700 text-xs italic text-center py-8">Analyse Guardian : OK</div>';
+        }
+
+        function renderAdmin() {
+            const users = Auth.getUsers();
+            const messages = Auth.getPublicMessages();
+            const searchQuery = document.getElementById('user-search').value.toLowerCase();
+            const currentUser = Auth.getCurrentUser();
+            const userList = Object.values(users);
+            
+            document.getElementById('total-users').innerText = userList.length;
+            document.getElementById('total-messages').innerText = messages.length;
+            
+            const storageKB = Auth.getStorageSize();
+            const storagePercent = Math.min(100, (storageKB / 5120 * 100).toFixed(1)); // Approx 5MB limit
+            document.getElementById('storage-usage').innerText = `${storagePercent}%`;
+            document.getElementById('storage-usage').classList.toggle('text-red-500', storagePercent > 80);
+
+            let totalCoins = 0; userList.forEach(u => totalCoins += (u.coins || 0));
+            document.getElementById('total-coins').innerText = totalCoins.toLocaleString();
+
+            const filteredUsers = userList.filter(user => user.username.toLowerCase().includes(searchQuery));
+            document.getElementById('users-table-body').innerHTML = filteredUsers.map(user => {
+                const roleClass = `badge-${user.role || 'user'}`;
+                const isKicked = user.kickUntil && user.kickUntil > Date.now();
+                return `
+                <tr>
+                    <td class="px-6 py-4">
+                        <div class="flex items-center gap-4">
+                            <img src="${user.avatar || `https://ui-avatars.com/api/?name=${user.username}`}" class="w-10 h-10 rounded-xl object-cover">
+                            <div><p class="text-xs font-bold text-white uppercase">${user.displayName || user.username}</p><p class="text-[9px] text-gray-600">@${user.username}</p></div>
+                        </div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <p class="text-[10px] font-black font-orbitron text-cyan-500">LVL ${user.level || 1}</p>
+                        <p class="text-[8px] text-gray-600">${user.xp || 0} XP</p>
+                    </td>
+                    <td class="px-6 py-4 text-xs font-black text-yellow-500">${(user.coins || 0).toLocaleString()}</td>
+                    <td class="px-6 py-4"><span class="role-badge ${roleClass}">${user.role || 'user'}</span></td>
+                    <td class="px-6 py-4 text-right">
+                        <div class="flex items-center justify-end gap-1">
+                            <button onclick="modifyUser('${user.username}', 'level')" class="w-8 h-8 rounded-lg bg-white/5 hover:text-cyan-500" title="Modifier Niveau"><i class="fas fa-layer-group text-[10px]"></i></button>
+                            <button onclick="modifyUser('${user.username}', 'coins')" class="w-8 h-8 rounded-lg bg-white/5 hover:text-yellow-500" title="Modifier Coins"><i class="fas fa-coins text-[10px]"></i></button>
+                            ${Auth.isCreator(currentUser) && !Auth.isCreator(user) ? `<button onclick="changeUserRole('${user.username}')" class="w-8 h-8 rounded-lg bg-white/5 hover:text-purple-500" title="Changer Rôle"><i class="fas fa-user-tag text-[10px]"></i></button>` : ''}
+                            <button onclick="kickUser('${user.username}')" class="w-8 h-8 rounded-lg bg-white/5 ${isKicked ? 'text-orange-500' : 'hover:text-orange-500'}" title="Kick Temporaire"><i class="fas fa-boot-outline text-[10px]"></i></button>
+                            <button onclick="toggleBan('${user.username}')" class="w-8 h-8 rounded-lg bg-white/5 ${user.isBanned ? 'text-red-500' : 'hover:text-red-500'}" title="Bannissement"><i class="fas ${user.isBanned ? 'fa-unlock' : 'fa-gavel'} text-[10px]"></i></button>
+                        </div>
+                    </td>
+                </tr>`;
+            }).join('');
+        }
+
+        window.inspectUser = (u) => { switchAdminTab('users'); document.getElementById('user-search').value = u; renderAdmin(); };
+        window.changeUserRole = async (u) => {
+            const users = Auth.getUsers();
+            const currentRole = users[u].role || 'user';
+            const role = await NexusModal.prompt(`Nouveau rôle pour ${u} (creator, admin, moderator, vip, premium, user) :`, currentRole, "fa-user-tag");
+            if (role) {
+                users[u].role = role.toLowerCase();
+                users[u].isAdmin = ['admin', 'creator'].includes(role.toLowerCase());
+                Auth.saveUsers(users); 
+                Auth.addAdminLog('ROLE', u, role.toUpperCase()); 
+                renderAdmin();
+                window.showNotification("RÔLE MIS À JOUR");
+            }
+        };
+
+        window.modifyUser = async (u, f) => {
+            const users = Auth.getUsers();
+            if (f === 'level') { 
+                const val = await NexusModal.prompt(`Nouveau niveau pour ${u} (utilisez +/- pour ajouter/enlever, ou un nombre seul pour fixer) :`, users[u].level, "fa-layer-group");
+                if (val) {
+                    let newLevel;
+                    if (val.startsWith('+')) newLevel = (users[u].level || 1) + (parseInt(val.substring(1)) || 0);
+                    else if (val.startsWith('-')) newLevel = (users[u].level || 1) - (parseInt(val.substring(1)) || 0);
+                    else newLevel = parseInt(val) || 1;
+                    
+                    users[u].level = Math.max(1, newLevel);
+                    users[u].xp = (users[u].level - 1) * 100;
+                    Auth.addAdminLog('LEVEL', u, `SET TO LVL ${users[u].level}`);
+                }
+            }
+            else if (f === 'coins') { 
+                const val = await NexusModal.prompt(`Nouveau solde de coins pour ${u} (utilisez +/- pour ajouter/enlever) :`, users[u].coins, "fa-coins"); 
+                if (val) {
+                    let newCoins;
+                    if (val.startsWith('+')) newCoins = (users[u].coins || 0) + (parseInt(val.substring(1)) || 0);
+                    else if (val.startsWith('-')) newCoins = (users[u].coins || 0) - (parseInt(val.substring(1)) || 0);
+                    else newCoins = parseInt(val) || 0;
+                    
+                    users[u].coins = Math.max(0, newCoins);
+                    Auth.addAdminLog('COINS', u, `SET TO ${users[u].coins} COINS`);
+                }
+            }
+            Auth.saveUsers(users); 
+            renderAdmin();
+            window.showNotification("MODIFICATION EFFECTUÉE");
+        };
+
+        window.kickUser = async (u) => {
+            const users = Auth.getUsers();
+            const val = await NexusModal.prompt(`Durée du kick pour ${u} (en minutes, 0 pour annuler) :`, "10", "fa-clock");
+            if (val !== null) {
+                const mins = parseInt(val) || 0;
+                users[u].kickUntil = mins > 0 ? Date.now() + (mins * 60 * 1000) : 0;
+                Auth.saveUsers(users);
+                Auth.addAdminLog('KICK', u, mins > 0 ? `${mins} MIN` : 'CANCELLED');
+                renderAdmin();
+                window.showNotification(mins > 0 ? "UTILISATEUR KICKÉ" : "KICK ANNULÉ");
+            }
+        };
+
+        window.giveGlobalCoins = (amount) => {
+            const users = Auth.getUsers();
+            Object.values(users).forEach(u => {
+                u.coins = (u.coins || 0) + amount;
+            });
+            Auth.saveUsers(users);
+            Auth.addAdminLog('GLOBAL_COINS', 'ALL', `+${amount} COINS`);
+            renderAdmin();
+            window.showNotification(`DISTRIBUTION DE ${amount} COINS TERMINÉE`);
+        };
+        window.toggleBan = (u) => {
+            const users = Auth.getUsers(); users[u].isBanned = !users[u].isBanned;
+            Auth.saveUsers(users); Auth.addAdminLog('BAN', u); renderAdmin();
+        };
+        window.clearChat = () => { if(confirm('Wipe chat?')) { Auth.clearPublicChat(); renderAdmin(); } };
+        window.maintenanceMode = () => { const m = localStorage.getItem('nexus_maintenance')==='true'; localStorage.setItem('nexus_maintenance', !m); alert('Maintenance: '+!m); };
+        window.purgeStorage = async () => {
+            if (await NexusModal.confirm("ATTENTION: Cela va supprimer tous les messages et logs pour libérer de l'espace. Les comptes utilisateurs seront conservés.", "PURGE CRITIQUE")) {
+                localStorage.setItem('nexus_public_chat', '[]');
+                localStorage.setItem('nexus_private_chat', '{}');
+                localStorage.setItem('nexus_groups', '{}');
+                localStorage.setItem('nexus_admin_logs', '[]');
+                localStorage.setItem('nexus_ai_logs', '[]');
+                window.location.reload();
+            }
+        };
+
+        checkAdmin();
+        switchAdminTab('users');
+        window.addEventListener('storage', () => { renderAdmin(); if (!document.getElementById('content-dashboard').classList.contains('hidden')) initCharts(); });
+    </script>
+</body>
+</html>

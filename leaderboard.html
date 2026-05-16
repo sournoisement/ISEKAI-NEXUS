@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEKAI NEXUS - Classement</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .rank-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .rank-card:hover {
+            transform: translateX(10px);
+            background: rgba(0, 242, 255, 0.05);
+        }
+        .rank-1 { border-color: gold !important; background: linear-gradient(90deg, rgba(255, 215, 0, 0.1), transparent) !important; }
+        .rank-2 { border-color: silver !important; background: linear-gradient(90deg, rgba(192, 192, 192, 0.1), transparent) !important; }
+        .rank-3 { border-color: #cd7f32 !important; background: linear-gradient(90deg, rgba(205, 127, 50, 0.1), transparent) !important; }
+        
+        .gold-text { color: gold; text-shadow: 0 0 10px rgba(255, 215, 0, 0.5); }
+        .silver-text { color: silver; text-shadow: 0 0 10px rgba(192, 192, 192, 0.5); }
+        .bronze-text { color: #cd7f32; text-shadow: 0 0 10px rgba(205, 127, 50, 0.5); }
+    </style>
+</head>
+<body class="theme-cyberpunk">
+
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-panel border-b border-opacity-20">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 neon-border flex items-center justify-center rotate-45">
+                <i class="fas fa-cube -rotate-45 text-cyan-400"></i>
+            </div>
+            <span class="text-xl font-bold font-orbitron neon-text">ISEKAI NEXUS</span>
+        </a>
+        <div class="relative group">
+            <button id="menu-toggle" class="w-12 h-12 flex items-center justify-center neon-border rounded-lg bg-black/50 hover:bg-cyan-500/20 transition-all">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div id="nav-menu" class="hidden absolute top-14 right-0 w-64 glass-panel p-4 neon-border animate-fadeIn">
+                <nav class="flex flex-col gap-2" id="nav-content">
+                    <!-- Nav items injected by common.js -->
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 min-h-screen px-6 pb-24 animate-fadeIn flex flex-col items-center">
+        <div class="w-full max-w-4xl">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+                <div>
+                    <h2 class="text-4xl font-bold font-orbitron mb-2">CLASSEMENT MONDIAL</h2>
+                    <div class="flex items-center gap-4">
+                        <p class="text-cyan-400 font-orbitron tracking-widest uppercase text-sm">L'élite de la Matrice</p>
+                        <a href="chat.html" class="px-4 py-1.5 bg-white/5 border border-white/10 rounded-lg text-[9px] font-orbitron text-gray-500 hover:text-white hover:bg-white/10 transition-all flex items-center gap-2">
+                            <i class="fas fa-arrow-left"></i> RETOUR AU CHAT
+                        </a>
+                    </div>
+                </div>
+                <div class="flex gap-4 glass-panel p-2 neon-border">
+                    <button onclick="switchTab('level')" id="tab-level" class="px-6 py-2 rounded font-orbitron text-xs transition-all bg-cyan-600 text-white">NIVEAUX</button>
+                    <button onclick="switchTab('coins')" id="tab-coins" class="px-6 py-2 rounded font-orbitron text-xs transition-all text-gray-500 hover:text-white">PIÈCES</button>
+                </div>
+            </div>
+
+            <div id="leaderboard-list" class="space-y-4">
+                <!-- Rankings injected here -->
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script>
+        let currentTab = 'level';
+
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-level').className = `px-6 py-2 rounded font-orbitron text-xs transition-all ${tab === 'level' ? 'bg-cyan-600 text-white' : 'text-gray-500 hover:text-white'}`;
+            document.getElementById('tab-coins').className = `px-6 py-2 rounded font-orbitron text-xs transition-all ${tab === 'coins' ? 'bg-cyan-600 text-white' : 'text-gray-500 hover:text-white'}`;
+            renderLeaderboard();
+        }
+
+        function renderLeaderboard() {
+            if (localStorage.getItem('nexus_hide_leaderboard') === 'true' && !Auth.getCurrentUser()?.isAdmin) {
+                document.getElementById('leaderboard-list').innerHTML = `
+                    <div class="glass-panel p-12 neon-border text-center flex flex-col items-center gap-6">
+                        <i class="fas fa-eye-slash text-6xl text-purple-500 animate-pulse"></i>
+                        <h3 class="text-2xl font-orbitron text-white">CLASSEMENT PRIVÉ</h3>
+                        <p class="text-gray-500 font-orbitron text-xs uppercase tracking-widest">L'administrateur a désactivé la visibilité publique du classement.</p>
+                        <a href="index.html" class="px-6 py-2 border border-cyan-500 text-cyan-400 rounded hover:bg-cyan-500/20 font-orbitron text-[10px]">RETOUR</a>
+                    </div>
+                `;
+                return;
+            }
+
+            const list = document.getElementById('leaderboard-list');
+            const topUsers = Auth.getLeaderboard(currentTab);
+            
+            list.innerHTML = topUsers.map((user, index) => {
+                const rank = index + 1;
+                const currentUser = Auth.getCurrentUser();
+                const isOwnProfile = currentUser && currentUser.username === user.username;
+                const isPrivate = user.settings?.privateStats && !isOwnProfile && !currentUser?.isAdmin;
+                const isCreator = Auth.isCreator(user);
+                
+                let rankClass = '';
+                let rankIcon = '';
+                if (rank === 1) { rankClass = 'rank-1'; rankIcon = '<i class="fas fa-trophy gold-text mr-2"></i>'; }
+                else if (rank === 2) { rankClass = 'rank-2'; rankIcon = '<i class="fas fa-trophy silver-text mr-2"></i>'; }
+                else if (rank === 3) { rankClass = 'rank-3'; rankIcon = '<i class="fas fa-trophy bronze-text mr-2"></i>'; }
+
+                return `
+                    <div onclick="window.location.href='profile.html?user=${user.username}'" class="rank-card glass-panel p-4 neon-border flex items-center justify-between cursor-pointer ${rankClass}">
+                        <div class="flex items-center gap-6">
+                            <div class="w-10 font-orbitron text-xl font-bold ${rank <= 3 ? (rank === 1 ? 'gold-text' : rank === 2 ? 'silver-text' : 'bronze-text') : 'text-gray-700'}">
+                                #${rank}
+                            </div>
+                            <div class="relative w-12 h-12">
+                                <img src="${user.avatar || `https://ui-avatars.com/api/?name=${user.username}&background=random`}" class="w-full h-full rounded-full object-cover border border-white/10">
+                                <div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full border-2 border-[#111214] status-${user.status || 'offline'}"></div>
+                            </div>
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="font-orbitron font-bold text-white">${user.displayName || user.username}</span>
+                                    ${isCreator ? '<i class="fas fa-crown text-[10px] text-yellow-500"></i>' : ''}
+                                    ${user.nitroUntil && user.nitroUntil > Date.now() ? '<i class="fas fa-gem text-[10px] text-pink-500"></i>' : ''}
+                                </div>
+                                <div class="text-[10px] text-gray-500 font-orbitron uppercase tracking-widest">ID: ${user.id}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            ${isPrivate ? `
+                                <div class="text-[10px] font-orbitron text-gray-600 uppercase tracking-tighter italic">DONNÉES PRIVÉES</div>
+                            ` : `
+                                <div class="font-orbitron">
+                                    ${currentTab === 'level' ? `
+                                        <span class="text-cyan-400 text-lg font-bold">${user.level || 1}</span>
+                                        <span class="text-[10px] text-gray-500 ml-1">LVL</span>
+                                    ` : `
+                                        <span class="text-yellow-400 text-lg font-bold">${user.coins || 0}</span>
+                                        <span class="text-[10px] text-gray-500 ml-1">COINS</span>
+                                    `}
+                                </div>
+                                <div class="text-[9px] text-gray-600 font-orbitron uppercase">${currentTab === 'level' ? `${user.xp || 0} XP TOTAL` : 'Richesse Nexus'}</div>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        renderLeaderboard();
+        window.addEventListener('storage', renderLeaderboard);
+    </script>
+</body>
+</html>

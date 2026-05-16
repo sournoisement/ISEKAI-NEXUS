@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEKAI NEXUS - Accueil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+
+    <header class="fixed top-0 left-0 w-full z-50 px-8 py-4 flex justify-between items-center glass-chat-panel border-b border-opacity-10">
+        <a href="index.html" class="flex items-center gap-4 group">
+            <div class="w-10 h-10 neon-border flex items-center justify-center rotate-45 group-hover:rotate-[225deg] transition-all duration-700">
+                <i class="fas fa-cube -rotate-45 text-cyan-400 group-hover:text-white transition-colors"></i>
+            </div>
+            <div class="flex flex-col">
+                <span class="text-xl font-bold font-orbitron tracking-tighter neon-text">ISEKAI NEXUS</span>
+                <span class="text-[8px] font-orbitron text-cyan-500/50 tracking-[0.2em] uppercase">Communication Matrix</span>
+            </div>
+        </a>
+        
+        <div class="flex items-center gap-6">
+            <div id="connection-status" class="flex items-center gap-2 px-3 py-1.5 bg-green-500/10 border border-green-500/20 rounded-full">
+                <div class="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse"></div>
+                <span class="text-[9px] font-orbitron text-green-500 tracking-widest uppercase">Nexus Linked</span>
+            </div>
+            <button id="menu-toggle" class="w-10 h-10 flex items-center justify-center glass-chat-panel rounded-lg hover:bg-cyan-500/20 transition-all border border-white/5">
+                <i class="fas fa-bars text-lg text-gray-400"></i>
+            </button>
+        </div>
+
+        <div id="nav-menu" class="hidden absolute top-20 right-8 w-72 glass-chat-panel p-4 neon-border animate-fadeIn z-[60]">
+            <nav class="flex flex-col gap-1">
+                <!-- Injected by common.js -->
+            </nav>
+        </div>
+    </header>
+
+    <div id="settings-panel" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-panel p-8 neon-border relative">
+            <button id="close-settings" class="absolute top-4 right-4 text-white/50 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-2xl font-orbitron mb-6 neon-text text-center">INTERFACE CONFIG</h2>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-orbitron mb-3 text-cyan-400">THEME VISUEL</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="theme-btn p-3 rounded border border-cyan-500/30 hover:bg-cyan-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-cyberpunk">CYBERPUNK</button>
+                        <button class="theme-btn p-3 rounded border border-red-500/30 hover:bg-red-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-inferno">INFERNO</button>
+                        <button class="theme-btn p-3 rounded border border-green-500/30 hover:bg-green-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-emerald">EMERALD</button>
+                        <button class="theme-btn p-3 rounded border border-purple-500/30 hover:bg-purple-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-void">VOID</button>
+                        <button class="theme-btn p-3 rounded border border-yellow-500/30 hover:bg-yellow-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-solar">SOLAR</button>
+                        <button class="theme-btn p-3 rounded border border-blue-200/30 hover:bg-blue-200/20 text-[10px] font-orbitron transition-all" data-theme="theme-glacier">GLACIER</button>
+                        <button class="theme-btn p-3 rounded border border-pink-400/30 hover:bg-pink-400/20 text-[10px] font-orbitron transition-all" data-theme="theme-sakura">SAKURA</button>
+                        <button class="theme-btn p-3 rounded border border-blue-800/30 hover:bg-blue-800/20 text-[10px] font-orbitron transition-all" data-theme="theme-midnight">MIDNIGHT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUD is injected by common.js -->
+
+    <main class="pt-32 min-h-screen px-6 pb-24 animate-fadeIn">
+        <div class="max-w-6xl mx-auto">
+            <!-- Hero Section -->
+            <div class="text-center py-20 relative overflow-hidden rounded-3xl mb-16 glass-panel border-cyan-500/20 bg-gradient-to-b from-cyan-500/5 to-transparent">
+                <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
+                <div class="relative z-10 px-6">
+                    <h1 class="text-6xl md:text-9xl font-bold mb-6 neon-text tracking-tighter">ISEKAI NEXUS</h1>
+                    <p class="text-xl md:text-2xl text-cyan-400 font-orbitron mb-12 tracking-[0.3em] uppercase opacity-80">Transcendez votre réalité digitale</p>
+                    <div class="flex flex-wrap justify-center gap-6">
+                        <a href="chat.html" class="px-8 py-4 bg-cyan-600/20 border border-cyan-500 text-cyan-400 font-orbitron rounded-lg hover:bg-cyan-500 hover:text-black transition-all shadow-[0_0_20px_rgba(0,242,255,0.2)]">
+                            ENTRER DANS LA MATRICE
+                        </a>
+                        <a href="games.html" class="px-8 py-4 bg-purple-600/20 border border-purple-500 text-purple-400 font-orbitron rounded-lg hover:bg-purple-500 hover:text-black transition-all">
+                            ZONE ARCADE
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Chat Matrix Card (Highlighted) -->
+                <div class="md:col-span-2 glass-panel p-1 neon-border border-cyan-500/50 group overflow-hidden relative h-[400px]">
+                    <div class="absolute inset-0 bg-cyan-500/5 group-hover:bg-cyan-500/10 transition-all"></div>
+                    <div class="relative h-full p-8 flex flex-col justify-end z-10">
+                        <div class="absolute top-8 right-8 w-24 h-24 border-2 border-cyan-500/20 rounded-full flex items-center justify-center animate-pulse">
+                            <i class="fas fa-comments text-4xl text-cyan-400"></i>
+                        </div>
+                        <h3 class="text-4xl font-bold font-orbitron mb-4 text-white">NEXUS CHAT</h3>
+                        <p class="text-gray-400 font-rajdhani text-lg mb-8 max-w-md">L'épicentre social du Nexus. Discutez, échangez et forgez des alliances avec d'autres entités numériques dans un environnement sécurisé et chiffré.</p>
+                        <a href="chat.html" class="w-fit px-6 py-3 bg-cyan-500 text-black font-orbitron rounded hover:bg-white transition-all">REJOINDRE LE FLUX</a>
+                    </div>
+                </div>
+
+                <a href="roblox.html" class="glass-panel p-8 neon-border group hover:-translate-y-2 transition-all">
+                    <i class="fas fa-cube text-5xl mb-6 text-cyan-400 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl mb-4 font-orbitron">ROBLOX REALMS</h3>
+                    <p class="text-gray-400 font-rajdhani">Explorez les univers infinis créés par la communauté.</p>
+                </a>
+                
+                <a href="games.html" class="glass-panel p-8 neon-border group hover:-translate-y-2 transition-all">
+                    <i class="fas fa-gamepad text-5xl mb-6 text-purple-400 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl mb-4 font-orbitron">NEURAL ARCADE</h3>
+                    <p class="text-gray-400 font-rajdhani">Testez vos réflexes sur nos mini-jeux rétro-futuristes.</p>
+                </a>
+
+                <a href="shop.html" class="glass-panel p-8 neon-border group hover:-translate-y-2 transition-all border-yellow-500/30">
+                    <i class="fas fa-shopping-cart text-5xl mb-6 text-yellow-400 group-hover:scale-110 transition-transform"></i>
+                    <h3 class="text-xl mb-4 font-orbitron">NEXUS MARKET</h3>
+                    <p class="text-gray-400 font-rajdhani">Personnalisez votre identité avec des effets exclusifs.</p>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12 border-t border-white/10 text-center text-gray-500">
+        <div class="flex justify-center gap-6 mb-6">
+            <i class="fab fa-discord text-2xl hover:text-cyan-400 cursor-pointer"></i>
+            <i class="fab fa-twitter text-2xl hover:text-cyan-400 cursor-pointer"></i>
+            <i class="fab fa-youtube text-2xl hover:text-cyan-400 cursor-pointer"></i>
+        </div>
+        <p class="font-orbitron text-xs">© 2026 ISEKAI NEXUS - ALL RIGHTS RESERVED</p>
+    </footer>
+
+    <script src="common.js"></script>
+</body>
+</html>

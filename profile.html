@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEKAI NEXUS - Profil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-panel border-b border-opacity-20">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 neon-border flex items-center justify-center rotate-45">
+                <i class="fas fa-cube -rotate-45 text-cyan-400"></i>
+            </div>
+            <span class="text-xl font-bold font-orbitron neon-text">ISEKAI NEXUS</span>
+        </a>
+        <div class="flex items-center gap-4">
+            <div id="nitro-status-header" class="hidden glass-panel px-4 py-1 neon-border border-pink-500/50">
+                <span class="text-[10px] font-orbitron text-pink-500 animate-pulse"><i class="fas fa-gem mr-2"></i>NEXUS BOOST ACTIF</span>
+            </div>
+            <div class="relative group">
+                <button id="menu-toggle" class="w-12 h-12 flex items-center justify-center neon-border rounded-lg bg-black/50 hover:bg-cyan-500/20 transition-all">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <div id="nav-menu" class="hidden absolute top-14 right-0 w-64 glass-panel p-4 neon-border animate-fadeIn">
+                    <nav class="flex flex-col gap-2">
+                        <a href="index.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                            <i class="fas fa-home w-5"></i> ACCUEIL
+                        </a>
+                        <a href="games.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                            <i class="fas fa-puzzle-piece w-5"></i> ARCADE
+                        </a>
+                        <a href="shop.html" class="p-3 hover:bg-yellow-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                            <i class="fas fa-shopping-cart w-5"></i> NEXUS SHOP
+                        </a>
+                        <a href="chat.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                            <i class="fas fa-comments w-5"></i> NEXUS CHAT
+                        </a>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 min-h-screen px-6 pb-24 animate-fadeIn flex flex-col items-center">
+        <div id="profile-card" class="w-full max-w-2xl glass-panel neon-border overflow-hidden transition-all duration-500">
+            <!-- Profile Banner -->
+            <div id="p-banner" class="h-48 w-full bg-cyan-900/30 relative group">
+                <a href="chat.html" class="absolute top-4 left-4 bg-black/60 hover:bg-black/90 p-3 rounded-full text-white text-xs transition-all z-10" title="Retour au Chat">
+                    <i class="fas fa-arrow-left"></i>
+                </a>
+                <button onclick="changeBanner()" class="absolute top-4 right-4 bg-black/60 hover:bg-black/90 p-3 rounded-full text-white text-xs transition-all opacity-0 group-hover:opacity-100 z-10" id="edit-banner-btn">
+                    <i class="fas fa-camera"></i>
+                </button>
+            </div>
+
+            <!-- Profile Header -->
+            <div class="px-8 pb-8 relative bg-[#111214]">
+                <div class="flex justify-between items-end -mt-16 mb-6">
+                    <div class="relative group">
+                        <div class="w-32 h-32 rounded-full border-[10px] border-[#111214] bg-[#111214] overflow-hidden shadow-2xl relative">
+                            <img id="p-avatar" src="" class="w-full h-full object-cover">
+                            <div id="p-avatar-deco" class="deco-wrapper"></div>
+                        </div>
+                        <div id="p-status" class="absolute bottom-2 right-2 w-7 h-7 rounded-full border-[5px] border-[#111214]"></div>
+                        <button id="edit-avatar-btn" onclick="changeAvatar()" class="absolute inset-0 flex items-center justify-center bg-black/40 rounded-full opacity-0 group-hover:opacity-100 transition-all text-white cursor-pointer mb-[10px] ml-[10px]">
+                            <i class="fas fa-camera text-xl"></i>
+                        </button>
+                    </div>
+                    <div class="flex gap-2 pb-2">
+                        <div id="action-btn-area" class="flex gap-2">
+                            <!-- Add Friend / Nitro Button Injected by JS -->
+                        </div>
+                        <button id="edit-profile-btn" onclick="toggleEdit()" class="px-4 py-2 bg-white/5 border border-white/10 rounded font-orbitron text-[10px] text-gray-300 hover:bg-white/10 transition-all">MODIFIER</button>
+                    </div>
+                </div>
+
+                <div id="view-mode" class="glass-panel p-6 border-white/5 bg-white/[0.01]">
+                    <div class="flex items-center gap-3 mb-1">
+                        <h2 id="p-display-name" class="text-3xl font-bold font-orbitron text-white">Nom</h2>
+                        <i id="p-creator-icon" class="fas fa-crown text-yellow-500 text-xl hidden" title="Créateur"></i>
+                        <i id="p-nitro-icon" class="fas fa-gem text-pink-500 text-xl hidden" title="Nexus Booster"></i>
+                        <div id="p-badges" class="flex gap-2 ml-auto"></div>
+                    </div>
+                    <div id="p-username" class="text-gray-500 font-orbitron text-sm">@username</div>
+                    <div id="p-id" class="text-[10px] text-gray-700 font-mono mt-2 mb-6">ID: NX-000000000</div>
+
+                    <hr class="border-white/5 mb-6">
+
+                    <div class="space-y-6">
+                        <div>
+                            <div class="text-[10px] font-orbitron text-gray-500 uppercase tracking-widest mb-2">À propos de moi</div>
+                            <p id="p-bio" class="text-sm font-rajdhani text-gray-300 leading-relaxed">Bio de l'utilisateur...</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4">
+                            <div class="glass-panel p-4 border-white/5 bg-black/20">
+                                <div class="text-[9px] font-orbitron text-gray-600 uppercase tracking-widest mb-1">Membre depuis</div>
+                                <div id="p-created" class="text-xs font-bold font-orbitron text-gray-400">---</div>
+                            </div>
+                            <div class="glass-panel p-4 border-white/5 bg-black/20">
+                                <div class="text-[9px] font-orbitron text-gray-600 uppercase tracking-widest mb-1">Niveau Nexus</div>
+                                <div id="p-level" class="text-xs font-bold font-orbitron text-cyan-500">NIVEAU 1</div>
+                                <div id="p-level-rank" class="text-[9px] font-orbitron text-cyan-800 mt-1">RANG #---</div>
+                            </div>
+                            <div class="glass-panel p-4 border-white/5 bg-black/20">
+                                <div class="text-[9px] font-orbitron text-gray-600 uppercase tracking-widest mb-1">Crédits Nexus</div>
+                                <div id="p-coins" class="text-xs font-bold font-orbitron text-yellow-500">0</div>
+                                <div id="p-coins-rank" class="text-[9px] font-orbitron text-yellow-800 mt-1">RANG #---</div>
+                            </div>
+                            <div class="glass-panel p-4 border-white/5 bg-black/20">
+                                <div class="text-[9px] font-orbitron text-gray-600 uppercase tracking-widest mb-1">Status</div>
+                                <div id="p-status-text" class="text-xs font-bold font-orbitron text-green-500 uppercase">ONLINE</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Edit Mode -->
+                <div id="edit-mode" class="hidden space-y-6 mt-4">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-[10px] font-orbitron text-gray-500 mb-2 uppercase">Nom d'affichage</label>
+                            <input type="text" id="edit-display-name" class="w-full bg-black/40 border border-white/10 rounded p-3 focus:border-cyan-500 outline-none text-white font-rajdhani text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-orbitron text-gray-500 mb-2 uppercase">Statut</label>
+                            <select id="status-select" onchange="updateStatus(this.value)" class="w-full bg-black/40 border border-white/10 rounded p-3 focus:border-cyan-500 outline-none text-white font-orbitron text-xs">
+                                <option value="online">EN LIGNE</option>
+                                <option value="idle">INACTIF</option>
+                                <option value="dnd">NE PAS DÉRANGER</option>
+                                <option value="offline">INVISIBLE</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-orbitron text-gray-500 mb-2 uppercase">Bio / Description</label>
+                        <textarea id="edit-bio" rows="3" class="w-full bg-black/40 border border-white/10 rounded p-3 focus:border-cyan-500 outline-none text-white font-rajdhani text-sm"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-[10px] font-orbitron text-gray-500 mb-2 uppercase">Thème de profil (Couleurs)</label>
+                        <div class="grid grid-cols-7 gap-3 mb-4" id="color-grid"></div>
+                        
+                        <label class="block text-[10px] font-orbitron text-gray-500 mb-2 uppercase">Couleur du Nom</label>
+                        <div class="grid grid-cols-7 gap-3 mb-4" id="name-color-grid"></div>
+
+                        <label class="block text-[10px] font-orbitron text-gray-500 mb-2 uppercase">Badges de Profil</label>
+                        <div class="grid grid-cols-7 gap-3 mb-6" id="badge-grid"></div>
+                    </div>
+                    <div class="flex gap-3 pt-4">
+                        <button onclick="saveProfile()" class="flex-1 py-3 bg-cyan-600 hover:bg-cyan-500 text-white font-orbitron rounded transition-all text-xs">SAUVEGARDER</button>
+                        <button onclick="toggleEdit()" class="px-6 py-3 bg-white/5 border border-white/10 text-gray-500 font-orbitron rounded hover:text-white transition-all text-xs">ANNULER</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const PRESET_COLORS = [
+            { hex: '#00f2ff', price: 0 },
+            { hex: '#7000ff', price: 0 },
+            { hex: '#ff0000', price: 50 },
+            { hex: '#ffea00', price: 100 },
+            { hex: '#00ff88', price: 150 },
+            { hex: '#ff00ff', price: 200 },
+            { hex: '#ffffff', price: 500 }
+        ];
+
+        const PRESET_NAME_COLORS = [
+            { hex: '#ffffff', price: 0 },
+            { hex: '#00f2ff', price: 100 },
+            { hex: '#ff00ff', price: 200 },
+            { hex: '#ffea00', price: 300 },
+            { hex: '#ff4444', price: 400 }
+        ];
+
+        const STORE_BADGES = [
+            { id: 'shield', icon: 'fa-shield-alt', color: '#3b82f6', price: 500, name: 'Défenseur' },
+            { id: 'fire', icon: 'fa-fire', color: '#ef4444', price: 1000, name: 'Enflammé' },
+            { id: 'star', icon: 'fa-star', color: '#eab308', price: 2000, name: 'Étoile' },
+            { id: 'ghost', icon: 'fa-ghost', color: '#a855f7', price: 5000, name: 'Fantôme' }
+        ];
+
+        let currentUser = Auth.getCurrentUser();
+        let targetUser = new URLSearchParams(window.location.search).get('user') || currentUser?.username;
+
+        function initProfile() {
+            const urlParams = new URLSearchParams(window.location.search);
+            targetUser = urlParams.get('user');
+            const shouldEdit = urlParams.get('edit') === 'true';
+            
+            const currentUser = Auth.getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'auth.html';
+                return;
+            }
+
+            if (!targetUser) targetUser = currentUser.username;
+            targetUser = targetUser.toLowerCase();
+
+            renderProfile();
+            
+            if (shouldEdit && targetUser === currentUser.username.toLowerCase()) {
+                toggleEdit();
+            }
+
+            // Apply Theme
+            const users = Auth.getUsers();
+            if (users[currentUser.username]?.activeTheme) {
+                document.body.className = users[currentUser.username].activeTheme;
+            }
+        }
+
+        function renderProfile() {
+            const users = Auth.getUsers();
+            const user = users[targetUser];
+
+            if (!user) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const isOwnProfile = currentUser.username === targetUser;
+            const hasNitro = user.nitroUntil && user.nitroUntil > Date.now();
+            const currentUserData = users[currentUser.username];
+            const isBlocked = currentUserData.blocked && currentUserData.blocked.includes(targetUser);
+            const isPrivate = user.settings?.privateStats && !isOwnProfile && !currentUser?.isAdmin;
+            
+            // View Mode
+            document.getElementById('p-display-name').innerText = user.displayName || user.username;
+            document.getElementById('p-username').innerText = `@${user.username}`;
+            document.getElementById('p-id').innerText = `ID: ${user.id}`;
+            document.getElementById('p-bio').innerText = user.bio || 'Aucune description.';
+            document.getElementById('p-created').innerText = new Date(user.createdAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).toUpperCase();
+            
+            const levelEl = document.getElementById('p-level');
+            const levelRankEl = document.getElementById('p-level-rank');
+            const coinsEl = document.getElementById('p-coins');
+            const coinsRankEl = document.getElementById('p-coins-rank');
+            const statusTextEl = document.getElementById('p-status-text');
+
+            if (isPrivate) {
+                levelEl.innerText = "PRIVÉ";
+                levelRankEl.innerText = "RANG PRIVÉ";
+                coinsEl.innerText = "PRIVÉ";
+                coinsRankEl.innerText = "RANG PRIVÉ";
+                
+                levelEl.classList.replace('text-cyan-500', 'text-gray-600');
+                levelRankEl.classList.replace('text-cyan-800', 'text-gray-600');
+                coinsEl.classList.replace('text-yellow-500', 'text-gray-600');
+                coinsRankEl.classList.replace('text-yellow-800', 'text-gray-600');
+            } else {
+                levelEl.innerText = `NIVEAU ${user.level}`;
+                levelRankEl.innerText = `RANG #${Auth.getUserRank(user.username, 'level')}`;
+                coinsEl.innerText = `${user.coins || 0} COINS`;
+                coinsRankEl.innerText = `RANG #${Auth.getUserRank(user.username, 'coins')}`;
+                
+                levelEl.classList.replace('text-gray-600', 'text-cyan-500');
+                levelRankEl.classList.replace('text-gray-600', 'text-cyan-800');
+                coinsEl.classList.replace('text-gray-600', 'text-yellow-500');
+                coinsRankEl.classList.replace('text-gray-600', 'text-yellow-800');
+            }
+
+            if (statusTextEl) {
+                statusTextEl.innerText = (isBlocked ? 'BLOQUÉ' : (user.status || 'online')).toUpperCase();
+                statusTextEl.className = `text-xs font-bold font-orbitron uppercase ${isBlocked ? 'text-red-500' : `status-text-${user.status || 'online'}`}`;
+            }
+
+            document.getElementById('p-avatar').src = user.avatar || `https://ui-avatars.com/api/?name=${user.username}&background=random&color=fff`;
+            
+            const banner = document.getElementById('p-banner');
+            if (user.banner) {
+                banner.style.backgroundImage = `url(${user.banner})`;
+                banner.classList.add('nitro-banner');
+            } else {
+                banner.style.backgroundImage = 'none';
+                banner.style.backgroundColor = user.profileColor + '33';
+                banner.classList.remove('nitro-banner');
+            }
+
+            // Nitro UI
+            const profileCard = document.getElementById('profile-card');
+            const nitroIcon = document.getElementById('p-nitro-icon');
+            const creatorIcon = document.getElementById('p-creator-icon');
+            const nitroHeader = document.getElementById('nitro-status-header');
+            
+            if (hasNitro) {
+                profileCard.classList.add('nitro-glow');
+                nitroIcon.classList.remove('hidden');
+                if (isOwnProfile) nitroHeader.classList.remove('hidden');
+            } else {
+                profileCard.classList.remove('nitro-glow');
+                nitroIcon.classList.add('hidden');
+                nitroHeader.classList.add('hidden');
+            }
+
+            if (creatorIcon) {
+                creatorIcon.classList.toggle('hidden', !Auth.isCreator(user));
+            }
+
+            // Render badges
+            const badgeArea = document.getElementById('p-badges');
+            badgeArea.innerHTML = (user.badges || []).map(bid => {
+                const b = STORE_BADGES.find(x => x.id === bid);
+                return b ? `<i class="fas ${b.icon}" style="color: ${b.color}" title="${b.name}"></i>` : '';
+            }).join('');
+
+            // Apply Profile Effect
+            profileCard.className = 'w-full max-w-2xl glass-panel neon-border overflow-hidden transition-all duration-500';
+            if (hasNitro) profileCard.classList.add('nitro-glow');
+            if (user.activeProfileEffectId && user.activeProfileEffectId !== 'effect-none') {
+                profileCard.classList.add(user.activeProfileEffectId);
+            }
+
+            // Apply Avatar Decoration
+            const decoArea = document.getElementById('p-avatar-deco');
+            decoArea.className = 'deco-wrapper';
+            if (user.activeAvatarDecoId && user.activeAvatarDecoId !== 'deco-none') {
+                decoArea.classList.add(user.activeAvatarDecoId);
+            }
+
+            const statusDot = document.getElementById('p-status');
+            statusDot.className = `absolute bottom-2 right-2 w-7 h-7 rounded-full border-[5px] border-[#111214] ${isBlocked ? 'bg-red-500' : `status-${user.status || 'online'}`}`;
+            
+            const statusSelect = document.getElementById('status-select');
+            statusSelect.value = user.status || 'online';
+
+            // Visibility
+            document.getElementById('edit-profile-btn').style.display = isOwnProfile ? 'block' : 'none';
+            document.getElementById('edit-banner-btn').style.display = isOwnProfile ? 'block' : 'none';
+            document.getElementById('edit-avatar-btn').style.display = isOwnProfile ? 'block' : 'none';
+            
+            // Action Buttons
+            const actionArea = document.getElementById('action-btn-area');
+            actionArea.innerHTML = '';
+            
+            if (isOwnProfile) {
+                if (!hasNitro) {
+                    actionArea.innerHTML = `
+                        <button onclick="buyNitro()" class="px-6 py-2 bg-gradient-to-r from-pink-600 to-purple-600 text-white font-orbitron text-[10px] rounded hover:scale-105 transition-all shadow-[0_0_15px_rgba(219,39,119,0.4)]">
+                            <i class="fas fa-gem mr-2"></i>NEXUS BOOST (10K)
+                        </button>
+                    `;
+                }
+                actionArea.innerHTML += `
+                    <button onclick="handleUsernameChange()" class="px-6 py-2 bg-white/5 border border-white/10 rounded font-orbitron text-[10px] text-gray-300 hover:bg-white/10 transition-all">
+                        <i class="fas fa-id-card mr-2"></i>PSEUDO
+                    </button>
+                `;
+            } else {
+                const isFriend = currentUserData.friends.includes(targetUser);
+                const hasSentRequest = users[targetUser].friendRequests.includes(currentUser.username);
+                
+                if (isBlocked) {
+                    actionArea.innerHTML = `
+                        <button onclick="handleUnblock()" class="px-6 py-2 bg-red-600 text-white font-orbitron text-[10px] rounded hover:bg-red-500 transition-all">
+                            <i class="fas fa-user-slash mr-2"></i>DÉBLOQUER
+                        </button>
+                    `;
+                } else {
+                    if (isFriend) {
+                        actionArea.innerHTML = `
+                            <button onclick="handleDM()" class="px-6 py-2 bg-purple-600 text-white font-orbitron text-[10px] rounded hover:bg-purple-500 transition-all">
+                                <i class="fas fa-comments mr-2"></i>MESSAGE
+                            </button>
+                            <button onclick="handleCoinTransfer()" class="px-6 py-2 bg-yellow-600 text-white font-orbitron text-[10px] rounded hover:bg-yellow-500 transition-all">
+                                <i class="fas fa-coins mr-2"></i>DONNER
+                            </button>
+                            <button onclick="handleRemoveFriend()" class="px-4 py-2 bg-red-600/20 text-red-500 border border-red-500/30 font-orbitron text-[10px] rounded hover:bg-red-600/30 transition-all" title="Retirer des amis">
+                                <i class="fas fa-user-minus"></i>
+                            </button>
+                        `;
+                    } else {
+                        actionArea.innerHTML = `
+                            <button onclick="sendFriendRequest('${targetUser}')" class="px-6 py-2 bg-cyan-600 text-white font-orbitron text-[10px] rounded hover:bg-cyan-500 transition-all ${hasSentRequest ? 'opacity-50 pointer-events-none' : ''}">
+                                <i class="fas fa-user-plus mr-2"></i> ${hasSentRequest ? 'DEMANDE ENVOYÉE' : 'AJOUTER'}
+                            </button>
+                        `;
+                    }
+                    actionArea.innerHTML += `
+                        <button onclick="handleBlock()" class="px-4 py-2 bg-red-600/20 text-red-500 border border-red-500/30 font-orbitron text-[10px] rounded hover:bg-red-600/30 transition-all" title="Bloquer l'utilisateur">
+                            <i class="fas fa-ban"></i>
+                        </button>
+                    `;
+                }
+            }
+
+            // Edit Mode Prefill
+            document.getElementById('edit-display-name').value = user.displayName || user.username;
+            document.getElementById('edit-bio').value = user.bio || '';
+
+            renderColors(user, isOwnProfile);
+            renderNameColors(user, isOwnProfile);
+            renderBadgeStore(user, isOwnProfile);
+        }
+
+        window.handleDM = () => {
+            window.location.href = `chat.html?dm=${targetUser}`;
+        };
+
+        window.handleBlock = async () => {
+            if (await NexusModal.confirm(`Voulez-vous vraiment BLOQUER ${targetUser} ? Cette action révoquera votre lien d'amitié.`, "BLOQUER L'ENTITÉ")) {
+                Auth.blockUser(targetUser);
+                renderProfile();
+                window.showNotification("UTILISATEUR BLOQUÉ");
+            }
+        };
+
+        window.handleUnblock = () => {
+            Auth.unblockUser(targetUser);
+            renderProfile();
+            window.showNotification("UTILISATEUR DÉBLOQUÉ");
+        };
+
+        window.handleRemoveFriend = async () => {
+            if (await NexusModal.confirm(`Voulez-vous supprimer votre lien avec ${targetUser} ?`, "SUPPRIMER LIAISON")) {
+                Auth.removeFriend(targetUser);
+                renderProfile();
+                window.showNotification("LIAISON SUPPRIMÉE");
+            }
+        };
+
+        window.sendFriendRequest = (target) => {
+            const res = Auth.sendFriendRequest(target);
+            window.showNotification(res.message);
+            renderProfile();
+        };
+
+        window.buyNitro = () => {
+            const res = Auth.buyNitro();
+            window.showNotification(res.message);
+            if (res.success) {
+                renderProfile();
+            }
+        };
+
+        function renderColors(user, isOwnProfile) {
+            const grid = document.getElementById('color-grid');
+            if (!isOwnProfile) {
+                grid.parentElement.style.display = 'none';
+                return;
+            }
+            grid.parentElement.style.display = 'block';
+            
+            const bought = user.boughtColors || [user.profileColor];
+            
+            grid.innerHTML = PRESET_COLORS.map(color => {
+                const isBought = bought.includes(color.hex);
+                const isActive = user.profileColor === color.hex;
+                return `
+                    <button onclick="${isBought ? `selectColor('${color.hex}')` : `buyColor('${color.hex}', ${color.price})`}" 
+                            class="w-full aspect-square rounded-full border-2 transition-all flex items-center justify-center ${isActive ? 'border-white scale-110 shadow-[0_0_10px_white]' : 'border-white/10 hover:scale-105'}"
+                            style="background: ${color.hex}">
+                        ${!isBought ? `<i class="fas fa-lock text-[8px] text-black/50"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderNameColors(user, isOwnProfile) {
+            const grid = document.getElementById('name-color-grid');
+            if (!isOwnProfile) return;
+            
+            const bought = user.boughtNameColors || ['#ffffff'];
+            
+            grid.innerHTML = PRESET_NAME_COLORS.map(color => {
+                const isBought = bought.includes(color.hex);
+                const isActive = (user.nameColor || '#ffffff') === color.hex;
+                return `
+                    <button onclick="${isBought ? `selectNameColor('${color.hex}')` : `buyNameColor('${color.hex}', ${color.price})`}" 
+                            class="w-full aspect-square rounded-full border-2 transition-all flex items-center justify-center ${isActive ? 'border-white scale-110 shadow-[0_0_10px_white]' : 'border-white/10 hover:scale-105'}"
+                            style="background: ${color.hex}">
+                        ${!isBought ? `<i class="fas fa-lock text-[8px] text-black/50"></i>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderBadgeStore(user, isOwnProfile) {
+            const grid = document.getElementById('badge-grid');
+            if (!isOwnProfile) return;
+            
+            const bought = user.boughtBadges || [];
+            const active = user.badges || [];
+            
+            grid.innerHTML = STORE_BADGES.map(badge => {
+                const isBought = bought.includes(badge.id);
+                const isActive = active.includes(badge.id);
+                return `
+                    <button onclick="${isBought ? `toggleBadge('${badge.id}')` : `buyBadge('${badge.id}', ${badge.price})`}" 
+                            class="w-full aspect-square rounded bg-black/40 border-2 transition-all flex items-center justify-center text-xl relative ${isActive ? 'border-white scale-110' : 'border-white/10 hover:scale-105'}"
+                            title="${badge.name} (${badge.price} coins)">
+                        <i class="fas ${badge.icon}" style="color: ${badge.color}"></i>
+                        ${!isBought ? `<div class="absolute inset-0 bg-black/60 flex items-center justify-center rounded"><i class="fas fa-lock text-[8px] text-white"></i></div>` : ''}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        window.toggleEdit = () => {
+            document.getElementById('view-mode').classList.toggle('hidden');
+            document.getElementById('edit-mode').classList.toggle('hidden');
+        };
+
+        window.updateStatus = (status) => {
+            const users = Auth.getUsers();
+            users[currentUser.username].status = status;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(users[currentUser.username]);
+            renderProfile();
+        };
+
+        window.selectColor = (hex) => {
+            const users = Auth.getUsers();
+            users[currentUser.username].profileColor = hex;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(users[currentUser.username]);
+            renderProfile();
+        };
+
+        window.buyColor = (hex, price) => {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtColors) user.boughtColors = ['#00f2ff'];
+                user.boughtColors.push(hex);
+                user.profileColor = hex;
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                
+                // Force sync for HUD and other tabs
+                window.dispatchEvent(new Event('storage'));
+                
+                renderProfile();
+                window.showNotification("COULEUR DÉBLOQUÉE !");
+            } else {
+                window.showNotification("CRÉDITS INSUFFISANTS");
+            }
+        };
+
+        window.selectNameColor = (hex) => {
+            const users = Auth.getUsers();
+            users[currentUser.username].nameColor = hex;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(users[currentUser.username]);
+            window.dispatchEvent(new Event('storage'));
+            renderProfile();
+        };
+
+        window.buyNameColor = (hex, price) => {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtNameColors) user.boughtNameColors = ['#ffffff'];
+                user.boughtNameColors.push(hex);
+                user.nameColor = hex;
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                window.dispatchEvent(new Event('storage'));
+                renderProfile();
+                window.showNotification("COULEUR DE NOM DÉBLOQUÉE !");
+            } else {
+                window.showNotification("CRÉDITS INSUFFISANTS");
+            }
+        };
+
+        window.toggleBadge = (bid) => {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if (!user.badges) user.badges = [];
+            
+            const idx = user.badges.indexOf(bid);
+            if (idx > -1) {
+                user.badges.splice(idx, 1);
+            } else {
+                if (user.badges.length >= 3) {
+                    window.showNotification("MAXIMUM 3 BADGES ÉQUIPÉS");
+                    return;
+                }
+                user.badges.push(bid);
+            }
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            window.dispatchEvent(new Event('storage'));
+            renderProfile();
+        };
+
+        window.buyBadge = (bid, price) => {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtBadges) user.boughtBadges = [];
+                user.boughtBadges.push(bid);
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                window.dispatchEvent(new Event('storage'));
+                renderProfile();
+                window.showNotification("BADGE ACQUIS !");
+            } else {
+                window.showNotification("CRÉDITS INSUFFISANTS");
+            }
+        };
+
+        window.changeAvatar = async () => {
+            const url = await NexusModal.prompt("Lien de votre photo de profil (GIF supporté si Nitro) :", "https://...", "fa-camera");
+            if (url) {
+                const users = Auth.getUsers();
+                users[currentUser.username].avatar = url;
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(users[currentUser.username]);
+                renderProfile();
+                window.showNotification("AVATAR MIS À JOUR");
+            }
+        };
+
+        window.changeBanner = async () => {
+            const hasNitro = currentUser.nitroUntil && currentUser.nitroUntil > Date.now();
+            const url = await NexusModal.prompt(hasNitro ? "Lien de votre bannière (GIF supporté) :" : "Lien de votre bannière (Photo uniquement) :", "https://...", "fa-image");
+            if (url) {
+                const users = Auth.getUsers();
+                users[currentUser.username].banner = url;
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(users[currentUser.username]);
+                renderProfile();
+                window.showNotification("BANNIÈRE MISE À JOUR");
+            }
+        };
+
+        window.handleUsernameChange = async () => {
+            const newName = await NexusModal.prompt("Entrez votre nouveau pseudo (Changement possible tous les 14 jours) :", "nouveau_pseudo", "fa-id-card");
+            if (newName) {
+                const res = Auth.changeUsername(newName.toLowerCase());
+                window.showNotification(res.message);
+                if (res.success) {
+                    window.location.href = `profile.html?user=${newName.toLowerCase()}`;
+                }
+            }
+        };
+
+        window.handleCoinTransfer = async () => {
+            const amount = await NexusModal.prompt(`Combien de coins voulez-vous donner à ${targetUser} ? (Limite: 2000/mois)`, "Montant", "fa-coins");
+            if (amount) {
+                const res = Auth.transferCoins(targetUser, amount);
+                window.showNotification(res.message);
+                if (res.success) {
+                    window.dispatchEvent(new Event('storage'));
+                    renderProfile();
+                }
+            }
+        };
+
+        window.saveProfile = () => {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            user.displayName = document.getElementById('edit-display-name').value.trim();
+            user.bio = document.getElementById('edit-bio').value.trim();
+            
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            toggleEdit();
+            renderProfile();
+            window.showNotification("PROFIL MIS À JOUR");
+        };
+
+        initProfile();
+    </script>
+</body>
+</html>

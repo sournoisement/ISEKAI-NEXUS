@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEKAI NEXUS - Arcade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-panel border-b border-opacity-20">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 neon-border flex items-center justify-center rotate-45">
+                <i class="fas fa-cube -rotate-45 text-cyan-400"></i>
+            </div>
+            <span class="text-xl font-bold font-orbitron neon-text">ISEKAI NEXUS</span>
+        </a>
+        <div class="relative group">
+            <button id="menu-toggle" class="w-12 h-12 flex items-center justify-center neon-border rounded-lg bg-black/50 hover:bg-cyan-500/20 transition-all">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div id="nav-menu" class="hidden absolute top-14 right-0 w-64 glass-panel p-4 neon-border animate-fadeIn">
+                <nav class="flex flex-col gap-2">
+                    <a href="index.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-home w-5"></i> ACCUEIL
+                    </a>
+                    <a href="roblox.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-gamepad w-5"></i> ROBLOX
+                    </a>
+                    <a href="discord.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fab fa-discord w-5"></i> DISCORD
+                    </a>
+                    <a href="chat.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-comments w-5"></i> NEXUS CHAT
+                    </a>
+                    <a href="games.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm text-cyan-400">
+                        <i class="fas fa-puzzle-piece w-5"></i> ARCADE
+                    </a>
+                    <a href="shop.html" class="p-3 hover:bg-yellow-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm text-yellow-400">
+                        <i class="fas fa-shopping-cart w-5"></i> NEXUS SHOP
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Settings Overlay -->
+    <div id="settings-panel" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-panel p-8 neon-border relative">
+            <button id="close-settings" class="absolute top-4 right-4 text-white/50 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-2xl font-orbitron mb-6 neon-text text-center">INTERFACE CONFIG</h2>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-orbitron mb-3 text-cyan-400">THEME VISUEL</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="theme-btn p-3 rounded border border-cyan-500/30 hover:bg-cyan-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-cyberpunk">CYBERPUNK</button>
+                        <button class="theme-btn p-3 rounded border border-red-500/30 hover:bg-red-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-inferno">INFERNO</button>
+                        <button class="theme-btn p-3 rounded border border-green-500/30 hover:bg-green-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-emerald">EMERALD</button>
+                        <button class="theme-btn p-3 rounded border border-purple-500/30 hover:bg-purple-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-void">VOID</button>
+                        <button class="theme-btn p-3 rounded border border-yellow-500/30 hover:bg-yellow-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-solar">SOLAR</button>
+                        <button class="theme-btn p-3 rounded border border-blue-200/30 hover:bg-blue-200/20 text-[10px] font-orbitron transition-all" data-theme="theme-glacier">GLACIER</button>
+                        <button class="theme-btn p-3 rounded border border-pink-400/30 hover:bg-pink-400/20 text-[10px] font-orbitron transition-all" data-theme="theme-sakura">SAKURA</button>
+                        <button class="theme-btn p-3 rounded border border-blue-800/30 hover:bg-blue-800/20 text-[10px] font-orbitron transition-all" data-theme="theme-midnight">MIDNIGHT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 min-h-screen px-6 pb-12 animate-fadeIn">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <i class="fas fa-puzzle-piece text-4xl text-purple-400"></i>
+                <h2 class="text-4xl font-bold font-orbitron">NEURAL ARCADE</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Tetris Section -->
+                <div class="glass-panel p-8 neon-border flex flex-col items-center">
+                    <h3 class="text-2xl font-orbitron mb-6 text-cyan-400">TETRIS PROTOCOL</h3>
+                    <div class="relative mb-8">
+                        <canvas id="tetris-canvas" width="240" height="400" class="border-2 border-cyan-400 bg-black/60 shadow-[0_0_20px_rgba(0,242,255,0.2)]"></canvas>
+                        <div id="tetris-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/80 hidden">
+                            <h3 class="text-3xl font-orbitron mb-4 text-red-500">GAME OVER</h3>
+                            <button id="restart-tetris" class="px-6 py-2 bg-cyan-600 font-orbitron rounded hover:bg-cyan-500 transition-all">RESTART</button>
+                        </div>
+                        <div id="tetris-start-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/60">
+                            <button id="start-tetris" class="w-16 h-16 bg-cyan-500 rounded-full flex items-center justify-center text-white text-2xl hover:scale-110 transition-all shadow-[0_0_20px_#00f2ff]">
+                                <i class="fas fa-play ml-1"></i>
+                            </button>
+                            <span class="mt-4 font-orbitron text-cyan-400">COMMAND: PLAY</span>
+                            <button onclick="openConfig('tetris')" class="mt-4 text-[10px] font-orbitron text-gray-500 hover:text-cyan-400 transition-colors">
+                                <i class="fas fa-cog mr-1"></i> CONFIGURER TOUCHES
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full flex justify-between items-center mb-6">
+                        <div class="flex gap-4">
+                            <button id="pause-tetris" class="p-3 neon-border rounded hover:bg-cyan-500/20 transition-all text-cyan-400">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                        </div>
+                        <div class="flex gap-12 text-center">
+                            <div>
+                                <div class="text-[10px] text-gray-500 font-orbitron uppercase">Score</div>
+                                <div id="tetris-score" class="text-2xl font-bold font-orbitron text-white">000000</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-gray-500 font-orbitron uppercase">Level</div>
+                                <div id="tetris-level" class="text-2xl font-bold font-orbitron text-white">1</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Snake Section -->
+                <div class="glass-panel p-8 neon-border flex flex-col items-center">
+                    <h3 class="text-2xl font-orbitron mb-6 text-green-400">CYBER SNAKE</h3>
+                    <div class="relative mb-8">
+                        <canvas id="snake-canvas" width="400" height="400" class="border-2 border-green-400 bg-black/60 shadow-[0_0_20px_rgba(0,255,136,0.2)]"></canvas>
+                        <div id="snake-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/80 hidden">
+                            <h3 class="text-3xl font-orbitron mb-4 text-red-500">TERMINATED</h3>
+                            <button id="restart-snake" class="px-6 py-2 bg-green-600 font-orbitron rounded hover:bg-green-500 transition-all">REBOOT</button>
+                        </div>
+                        <div id="snake-start-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/60">
+                            <button id="start-snake" class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center text-white text-2xl hover:scale-110 transition-all shadow-[0_0_20px_#00ff88]">
+                                <i class="fas fa-play ml-1"></i>
+                            </button>
+                            <span class="mt-4 font-orbitron text-green-400">COMMAND: START</span>
+                            <button onclick="openConfig('snake')" class="mt-4 text-[10px] font-orbitron text-gray-500 hover:text-green-400 transition-colors">
+                                <i class="fas fa-cog mr-1"></i> CONFIGURER TOUCHES
+                            </button>
+                        </div>
+                    </div>
+                    <div class="w-full flex justify-between items-center mb-6">
+                        <div class="flex gap-4">
+                            <button id="pause-snake" class="p-3 neon-border rounded hover:bg-green-500/20 transition-all text-green-400">
+                                <i class="fas fa-pause"></i>
+                            </button>
+                        </div>
+                        <div class="flex gap-12 text-center">
+                            <div>
+                                <div class="text-[10px] text-gray-500 font-orbitron uppercase">Score</div>
+                                <div id="snake-score" class="text-2xl font-bold font-orbitron text-white">0</div>
+                            </div>
+                            <div>
+                                <div class="text-[10px] text-gray-500 font-orbitron uppercase">Best</div>
+                                <div id="snake-high" class="text-2xl font-bold font-orbitron text-white">0</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Controls Config Modal -->
+    <div id="controls-modal" class="hidden fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-md">
+        <div class="w-full max-w-sm glass-panel p-8 neon-border relative">
+            <h2 class="text-2xl font-orbitron mb-6 neon-text text-center">KEY BINDINGS</h2>
+            <div id="controls-list" class="space-y-4 mb-8">
+                <!-- Controls will be injected here -->
+            </div>
+            <div class="flex flex-col gap-3">
+                <button id="save-controls" class="w-full py-3 bg-cyan-600 hover:bg-cyan-500 font-orbitron rounded transition-all">SAUVEGARDER</button>
+                <button id="reset-controls" class="w-full py-2 border border-white/10 text-gray-400 font-orbitron text-[10px] rounded hover:bg-white/5 transition-all">RÉINITIALISER PAR DÉFAUT</button>
+                <button id="close-controls" class="w-full py-2 text-gray-500 font-orbitron text-xs hover:text-white transition-all">ANNULER</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        // --- CONTROLS CONFIGURATION ---
+        let currentConfigGame = '';
+        let tempKeys = {};
+        const defaultKeys = {
+            tetris: { left: 'ArrowLeft', right: 'ArrowRight', down: 'ArrowDown', rotate: 'ArrowUp' },
+            snake: { up: 'w', down: 's', left: 'a', right: 'd' }
+        };
+
+        function getKeys(game) {
+            const saved = localStorage.getItem(`keys-${game}`);
+            return saved ? JSON.parse(saved) : defaultKeys[game];
+        }
+
+        window.openConfig = (game) => {
+            currentConfigGame = game;
+            tempKeys = { ...getKeys(game) };
+            const modal = document.getElementById('controls-modal');
+            const list = document.getElementById('controls-list');
+            modal.classList.remove('hidden');
+            
+            renderControls();
+        };
+
+        function renderControls() {
+            const list = document.getElementById('controls-list');
+            list.innerHTML = Object.entries(tempKeys).map(([action, key]) => `
+                <div class="flex justify-between items-center p-3 border border-white/10 rounded bg-white/5">
+                    <span class="font-orbitron text-xs text-gray-400 uppercase">${action}</span>
+                    <button onclick="captureKey('${action}')" id="key-btn-${action}" class="px-4 py-1 bg-black border border-cyan-500/30 text-cyan-400 font-orbitron text-xs rounded hover:bg-cyan-500/20 transition-all">
+                        ${key === ' ' ? 'ESPACE' : key.toUpperCase()}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        window.captureKey = (action) => {
+            const btn = document.getElementById(`key-btn-${action}`);
+            btn.innerText = '...';
+            btn.classList.add('animate-pulse', 'border-cyan-500');
+            
+            const handler = (e) => {
+                e.preventDefault();
+                tempKeys[action] = e.key;
+                document.removeEventListener('keydown', handler);
+                renderControls();
+            };
+            document.addEventListener('keydown', handler);
+        };
+
+        document.getElementById('save-controls').onclick = () => {
+            localStorage.setItem(`keys-${currentConfigGame}`, JSON.stringify(tempKeys));
+            document.getElementById('controls-modal').classList.add('hidden');
+            window.showNotification('TOUCHES ENREGISTRÉES');
+        };
+
+        document.getElementById('reset-controls').onclick = () => {
+            tempKeys = { ...defaultKeys[currentConfigGame] };
+            renderControls();
+        };
+
+        document.getElementById('close-controls').onclick = () => {
+            document.getElementById('controls-modal').classList.add('hidden');
+        };
+
+        // --- TETRIS LOGIC ---
+        const tCanvas = document.getElementById('tetris-canvas');
+        const tCtx = tCanvas.getContext('2d');
+        const tScoreEl = document.getElementById('tetris-score');
+        const tLevelEl = document.getElementById('tetris-level');
+        tCtx.scale(20, 20);
+
+        function tCreatePiece(type) {
+            // Support for custom shapes from shop
+            const activeShapeId = localStorage.getItem('active-tetris-shape-id');
+            
+            // Handle special pieces if active
+            if (activeShapeId === 'shape-plus' && type === 'P') return [[0, 1, 0], [1, 1, 1], [0, 1, 0]];
+            if (activeShapeId === 'shape-big-i' && type === 'M') return [[0, 1, 0, 0, 0], [0, 1, 0, 0, 0], [0, 1, 0, 0, 0], [0, 1, 0, 0, 0], [0, 1, 0, 0, 0]];
+            if (activeShapeId === 'shape-star' && type === 'X') return [[0, 1, 0], [1, 1, 1], [1, 0, 1]];
+
+            if (type === 'T') return [[0, 0, 0], [1, 1, 1], [0, 1, 0]];
+            if (type === 'O') return [[2, 2], [2, 2]];
+            if (type === 'L') return [[0, 3, 0], [0, 3, 0], [0, 3, 3]];
+            if (type === 'J') return [[0, 4, 0], [0, 4, 0], [4, 4, 0]];
+            if (type === 'I') return [[0, 5, 0, 0], [0, 5, 0, 0], [0, 5, 0, 0], [0, 5, 0, 0]];
+            if (type === 'S') return [[0, 6, 6], [6, 6, 0], [0, 0, 0]];
+            if (type === 'Z') return [[7, 7, 0], [0, 7, 7], [0, 0, 0]];
+            
+            // Fallback for random pieces
+            return [[0, 0, 0], [1, 1, 1], [0, 1, 0]];
+        }
+
+        const tColors = [null, '#00f2ff', '#7000ff', '#ff4d00', '#ff00ff', '#00ff88', '#ffea00', '#ff0000'];
+        const tArena = Array.from({length: 20}, () => Array(12).fill(0));
+        const tPlayer = { pos: {x: 0, y: 0}, matrix: null, score: 0 };
+
+        function tDraw() {
+            tCtx.fillStyle = '#000';
+            tCtx.fillRect(0, 0, tCanvas.width, tCanvas.height);
+            tDrawMatrix(tArena, {x: 0, y: 0});
+            tDrawMatrix(tPlayer.matrix, tPlayer.pos);
+        }
+
+        function tDrawMatrix(matrix, offset) {
+            matrix.forEach((row, y) => {
+                row.forEach((val, x) => {
+                    if (val !== 0) {
+                        tCtx.fillStyle = tColors[val % tColors.length] || '#fff';
+                        tCtx.fillRect(x + offset.x, y + offset.y, 1, 1);
+                    }
+                });
+            });
+        }
+
+        function tCollide(arena, player) {
+            const [m, o] = [player.matrix, player.pos];
+            for (let y = 0; y < m.length; ++y) {
+                for (let x = 0; x < m[y].length; ++x) {
+                    if (m[y][x] !== 0 && (arena[y + o.y] && arena[y + o.y][x + o.x]) !== 0) return true;
+                }
+            }
+            return false;
+        }
+
+        function tMerge(arena, player) {
+            player.matrix.forEach((row, y) => {
+                row.forEach((val, x) => {
+                    if (val !== 0) arena[y + player.pos.y][x + player.pos.x] = val;
+                });
+            });
+        }
+
+        function tReset() {
+            let pieces = 'ILJOTSZ';
+            const activeShapeId = localStorage.getItem('active-tetris-shape-id');
+            if (activeShapeId === 'shape-plus') pieces += 'P';
+            if (activeShapeId === 'shape-big-i') pieces += 'M';
+            if (activeShapeId === 'shape-star') pieces += 'X';
+
+            tPlayer.matrix = tCreatePiece(pieces[pieces.length * Math.random() | 0]);
+            tPlayer.pos.y = 0;
+            tPlayer.pos.x = (tArena[0].length / 2 | 0) - (tPlayer.matrix[0].length / 2 | 0);
+            if (tCollide(tArena, tPlayer)) {
+                document.getElementById('tetris-overlay').classList.remove('hidden');
+                tRunning = false;
+            }
+        }
+
+        function tDrop() {
+            if (tPaused || !tRunning) return;
+            tPlayer.pos.y++;
+            if (tCollide(tArena, tPlayer)) {
+                tPlayer.pos.y--;
+                tMerge(tArena, tPlayer);
+                tReset();
+                tSweep();
+                tUpdateScore();
+            }
+            tDropCounter = 0;
+        }
+
+        function tSweep() {
+            let rowCount = 1;
+            outer: for (let y = tArena.length - 1; y > 0; --y) {
+                for (let x = 0; x < tArena[y].length; ++x) {
+                    if (tArena[y][x] === 0) continue outer;
+                }
+                const row = tArena.splice(y, 1)[0].fill(0);
+                tArena.unshift(row);
+                ++y;
+                tPlayer.score += rowCount * 10;
+                rowCount *= 2;
+            }
+        }
+
+        function tUpdateScore() {
+            tScoreEl.innerText = tPlayer.score.toString().padStart(6, '0');
+            tLevelEl.innerText = Math.floor(tPlayer.score / 100) + 1;
+        }
+
+        let tDropCounter = 0;
+        let tLastTime = 0;
+        let tRunning = false;
+        let tPaused = false;
+
+        function tUpdate(time = 0) {
+            if (!tRunning || tPaused) {
+                requestAnimationFrame(tUpdate);
+                return;
+            }
+            const dt = time - tLastTime;
+            tLastTime = time;
+            tDropCounter += dt;
+            if (tDropCounter > 1000) tDrop();
+            tDraw();
+            requestAnimationFrame(tUpdate);
+        }
+
+        document.getElementById('start-tetris').onclick = () => {
+            document.getElementById('tetris-start-overlay').classList.add('hidden');
+            tRunning = true;
+            tPaused = false;
+            tReset();
+            tUpdate();
+        };
+
+        document.getElementById('pause-tetris').onclick = () => {
+            tPaused = !tPaused;
+            const icon = document.getElementById('pause-tetris').querySelector('i');
+            icon.className = tPaused ? 'fas fa-play' : 'fas fa-pause';
+        };
+
+        // --- SNAKE LOGIC ---
+        const sCanvas = document.getElementById('snake-canvas');
+        const sCtx = sCanvas.getContext('2d');
+        const sScoreEl = document.getElementById('snake-score');
+        const sHighEl = document.getElementById('snake-high');
+        const grid = 20;
+        let snake = [{x: 160, y: 160}, {x: 140, y: 160}, {x: 120, y: 160}];
+        let apple = {x: 320, y: 320};
+        let dx = grid, dy = 0;
+        let sScore = 0, sHigh = localStorage.getItem('snake-high') || 0;
+        let sRunning = false;
+        let sPaused = false;
+        sHighEl.innerText = sHigh;
+
+        function sDraw() {
+            sCtx.fillStyle = '#000';
+            sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+            
+            sCtx.fillStyle = '#ff4d00';
+            sCtx.shadowBlur = 15;
+            sCtx.shadowColor = '#ff4d00';
+            sCtx.fillRect(apple.x, apple.y, grid-2, grid-2);
+            
+            // Snake skin support
+            const activeSkin = localStorage.getItem('active-snake-skin') || '#00ff88';
+            sCtx.fillStyle = activeSkin;
+            sCtx.shadowColor = activeSkin;
+            snake.forEach(part => sCtx.fillRect(part.x, part.y, grid-2, grid-2));
+            sCtx.shadowBlur = 0;
+        }
+
+        function sMove() {
+            if (sPaused || !sRunning) return;
+            const head = {x: snake[0].x + dx, y: snake[0].y + dy};
+            snake.unshift(head);
+            if (head.x === apple.x && head.y === apple.y) {
+                sScore += 10;
+                sScoreEl.innerText = sScore;
+                if (sScore > sHigh) {
+                    sHigh = sScore;
+                    sHighEl.innerText = sHigh;
+                    localStorage.setItem('snake-high', sHigh);
+                }
+                apple = {
+                    x: Math.floor(Math.random() * (sCanvas.width/grid)) * grid,
+                    y: Math.floor(Math.random() * (sCanvas.height/grid)) * grid
+                };
+            } else snake.pop();
+        }
+
+        function sCheck() {
+            const head = snake[0];
+            if (head.x < 0 || head.x >= sCanvas.width || head.y < 0 || head.y >= sCanvas.height) return true;
+            for (let i = 1; i < snake.length; i++) {
+                if (head.x === snake[i].x && head.y === snake[i].y) return true;
+            }
+            return false;
+        }
+
+        function sLoop() {
+            if (!sRunning) return;
+            if (sPaused) {
+                setTimeout(sLoop, 100);
+                return;
+            }
+            if (sCheck()) {
+                document.getElementById('snake-overlay').classList.remove('hidden');
+                sRunning = false;
+                return;
+            }
+            sDraw();
+            sMove();
+            setTimeout(sLoop, 100);
+        }
+
+        document.getElementById('start-snake').onclick = () => {
+            document.getElementById('snake-start-overlay').classList.add('hidden');
+            sRunning = true;
+            sPaused = false;
+            sLoop();
+        };
+
+        document.getElementById('pause-snake').onclick = () => {
+            sPaused = !sPaused;
+            const icon = document.getElementById('pause-snake').querySelector('i');
+            icon.className = sPaused ? 'fas fa-play' : 'fas fa-pause';
+        };
+
+        // --- CONTROLS ---
+        document.addEventListener('keydown', e => {
+            // Tetris
+            if (tRunning && !tPaused) {
+                const tKeys = getKeys('tetris');
+                if (e.key === tKeys.left) tPlayer.pos.x--;
+                if (e.key === tKeys.right) tPlayer.pos.x++;
+                if (e.key === tKeys.down) tDrop();
+                if (e.key === tKeys.rotate) {
+                    // Simple rotation logic (optional improvement)
+                    const matrix = tPlayer.matrix;
+                    for (let y = 0; y < matrix.length; ++y) {
+                        for (let x = 0; x < y; ++x) {
+                            [matrix[x][y], matrix[y][x]] = [matrix[y][x], matrix[x][y]];
+                        }
+                    }
+                    matrix.forEach(row => row.reverse());
+                    if (tCollide(tArena, tPlayer)) matrix.forEach(row => row.reverse()); // simple undo
+                }
+            }
+            
+            // Snake
+            if (sRunning && !sPaused) {
+                const sKeys = getKeys('snake');
+                if (e.key === sKeys.up && dy === 0) { dx = 0; dy = -grid; }
+                if (e.key === sKeys.down && dy === 0) { dx = 0; dy = grid; }
+                if (e.key === sKeys.left && dx === 0) { dx = -grid; dy = 0; }
+                if (e.key === sKeys.right && dx === 0) { dx = grid; dy = 0; }
+            }
+        });
+
+        document.getElementById('restart-tetris').onclick = () => location.reload();
+        document.getElementById('restart-snake').onclick = () => location.reload();
+    </script>
+</body>
+</html>

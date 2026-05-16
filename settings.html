@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS - Paramètres</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --discord-bg: #0a0a0f;
+            --discord-sidebar: #050507;
+            --discord-accent: #00f2ff;
+            --discord-text: #e2e8f0;
+            --discord-text-muted: #64748b;
+            --discord-danger: #ef4444;
+            --neon-blue: #00f2ff;
+            --neon-purple: #bc13fe;
+        }
+        
+        body {
+            background-color: var(--discord-bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(188, 19, 254, 0.05) 0%, transparent 40%);
+            color: var(--discord-text);
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+        }
+
+        .settings-container {
+            display: flex;
+            height: 100vh;
+            width: 100vw;
+            backdrop-filter: blur(20px);
+        }
+
+        .settings-sidebar {
+            width: 260px;
+            background-color: var(--discord-sidebar);
+            padding: 60px 10px 60px 30px;
+            overflow-y: auto;
+            flex-shrink: 0;
+            border-right: 1px solid rgba(0, 242, 255, 0.1);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+        }
+
+        .settings-content {
+            flex: 1;
+            background-color: rgba(10, 10, 15, 0.8);
+            padding: 60px 60px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .sidebar-section {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-header {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--discord-text-muted);
+            margin-bottom: 10px;
+            padding: 0 12px;
+            text-transform: uppercase;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        .sidebar-item {
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-bottom: 4px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid transparent;
+            color: #94a3b8;
+        }
+
+        .sidebar-item:hover {
+            background-color: rgba(0, 242, 255, 0.05);
+            color: var(--neon-blue);
+            transform: translateX(5px);
+            border-color: rgba(0, 242, 255, 0.2);
+        }
+
+        .sidebar-item.active {
+            background: linear-gradient(90deg, rgba(0, 242, 255, 0.1) 0%, transparent 100%);
+            color: var(--neon-blue);
+            border-left: 3px solid var(--neon-blue);
+            font-weight: 700;
+        }
+
+        .sidebar-item.nitro {
+            color: #ff73fa;
+            text-shadow: 0 0 10px rgba(255, 115, 250, 0.3);
+        }
+
+        .sidebar-item.nitro:hover {
+            background-color: rgba(255, 115, 250, 0.05);
+            color: #ff73fa;
+            border-color: rgba(255, 115, 250, 0.2);
+        }
+
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            margin-bottom: 30px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: var(--neon-blue);
+            display: block;
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 242, 255, 0.2);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        .label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--discord-text-muted);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .input-field {
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 12px 15px;
+            color: #fff;
+            outline: none;
+            transition: all 0.3s;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 15px;
+        }
+
+        .input-field:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00f2ff 0%, #0066ff 100%);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+        }
+
+        .btn-danger:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .close-button {
+            position: fixed;
+            top: 40px;
+            right: 40px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 242, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 100;
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--neon-blue);
+        }
+
+        .close-button:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px var(--neon-blue);
+            transform: rotate(90deg);
+        }
+
+        .esc-text {
+            position: absolute;
+            bottom: -25px;
+            font-size: 10px;
+            font-weight: 800;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+        }
+
+        /* Profile Selection UI (as requested) */
+        .color-picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(45px, 1fr));
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .color-option {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .color-option.active {
+            border-color: #fff;
+            box-shadow: 0 0 15px currentColor;
+            transform: scale(1.1);
+        }
+
+        .color-option.locked::after {
+            content: '\f023';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            color: rgba(0,0,0,0.5);
+        }
+
+        .status-select {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .status-select option {
+            background: #111;
+        }
+
+        /* Modal Overrides */
+        .modal-content {
+            background: rgba(10, 10, 15, 0.95);
+            border: 1px solid rgba(0, 242, 255, 0.2);
+            box-shadow: 0 0 100px rgba(0, 242, 255, 0.1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 242, 255, 0.2);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 242, 255, 0.4);
+        }
+
+        .nitro-card {
+            background: linear-gradient(135deg, #2b2d31 0%, #1e1f22 100%);
+            border: 1px solid rgba(255, 115, 250, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nitro-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 115, 250, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="settings-container">
+        <!-- SIDEBAR -->
+        <aside class="settings-sidebar custom-scrollbar">
+            <div class="sidebar-section">
+                <div class="sidebar-header">Paramètres utilisateur</div>
+                <div onclick="switchSection('my-account')" class="sidebar-item active" id="nav-my-account">Mon compte</div>
+                <div onclick="switchSection('profile')" class="sidebar-item" id="nav-profile">Profil de l'utilisateur</div>
+                <div onclick="switchSection('nitro')" class="sidebar-item nitro" id="nav-nitro">Abonnement Nitro</div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-header">Sécurité & Social</div>
+                <div onclick="switchSection('security')" class="sidebar-item" id="nav-security">Contenu & Social</div>
+                <div onclick="switchSection('privacy')" class="sidebar-item" id="nav-privacy">Données & Confidentialité</div>
+                <div onclick="switchSection('devices')" class="sidebar-item" id="nav-devices">Appareils</div>
+                <div onclick="switchSection('connections')" class="sidebar-item" id="nav-connections">Connexions</div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-header">Paramètres de l'application</div>
+                <div onclick="switchSection('appearance')" class="sidebar-item" id="nav-appearance">Apparence</div>
+                <div onclick="switchSection('accessibility')" class="sidebar-item" id="nav-accessibility">Accessibilité</div>
+                <div onclick="switchSection('voice')" class="sidebar-item" id="nav-voice">Voix & Vidéo</div>
+                <div onclick="switchSection('notifications')" class="sidebar-item" id="nav-notifications">Notifications</div>
+                <div onclick="switchSection('chat')" class="sidebar-item" id="nav-chat">Chat</div>
+                <div onclick="switchSection('language')" class="sidebar-item" id="nav-language">Langue</div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-header">Activité</div>
+                <div onclick="switchSection('activity')" class="sidebar-item" id="nav-activity">Activité enregistrée</div>
+            </div>
+
+            <div class="pt-4 border-t border-white/5 mt-4">
+                <div onclick="logout()" class="sidebar-item text-red-500 hover:bg-red-500/10">Déconnexion</div>
+                <div class="px-3 py-2 text-[10px] text-discord-text-muted opacity-50 font-orbitron">
+                    NEXUS STABLE 1.0.4<br>Host: LOCALHOST
+                </div>
+            </div>
+        </aside>
+
+        <!-- CONTENT -->
+        <main class="settings-content custom-scrollbar" id="content-area">
+            <!-- Sections are injected here -->
+        </main>
+
+        <a href="chat.html" class="close-button">
+            <i class="fas fa-times text-discord-text-muted"></i>
+            <span class="esc-text">ESC</span>
+        </a>
+    </div>
+
+    <!-- Modals & Templates -->
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script>
+        let currentUser = Auth.getCurrentUser();
+        let currentSection = 'my-account';
+
+        function switchSection(id) {
+            currentSection = id;
+            document.querySelectorAll('.sidebar-item').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${id}`).classList.add('active');
+            renderSection(id);
+        }
+
+        function renderSection(id) {
+            const area = document.getElementById('content-area');
+            const user = Auth.getUsers()[currentUser.username];
+
+            switch(id) {
+                case 'my-account':
+                    area.innerHTML = `
+                        <div class="section-title">Mon compte</div>
+                        <div class="card bg-[#1e1f22] p-0 overflow-hidden">
+                            <div class="h-24 w-full bg-cyan-500 relative" style="background-color: ${user.profileColor || '#00f2ff'}; background-image: ${user.banner ? `url(${user.banner})` : 'none'}; background-size: cover;"></div>
+                            <div class="px-4 pb-4 flex items-start gap-4 -mt-8 relative">
+                                <div class="w-20 h-20 rounded-full border-4 border-[#2b2d31] bg-[#1e1f22] overflow-hidden">
+                                    <img src="${user.avatar || 'https://ui-avatars.com/api/?name='+user.username}" class="w-full h-full object-cover">
+                                </div>
+                                <div class="pt-10">
+                                    <div class="text-xl font-bold" style="color: ${user.nameColor || '#ffffff'}">${user.displayName || user.username}</div>
+                                    <div class="text-sm text-discord-text-muted">@${user.username}</div>
+                                </div>
+                                <button onclick="window.location.href='profile.html?edit=true'" class="ml-auto mt-10 btn-primary text-xs">Modifier le profil</button>
+                            </div>
+                            <div class="p-4 bg-[#2b2d31] m-4 rounded-lg space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <div class="label">NOM D'UTILISATEUR</div>
+                                        <div>${user.username}</div>
+                                    </div>
+                                    <button onclick="editField('username')" class="btn-secondary text-xs">Modifier</button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <div class="label">E-MAIL</div>
+                                        <div>${user.email || 'Non renseigné'}</div>
+                                    </div>
+                                    <button onclick="editField('email')" class="btn-secondary text-xs">Modifier</button>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <div>
+                                        <div class="label">NUMÉRO DE TÉLÉPHONE</div>
+                                        <div>${user.phone || 'Non renseigné'}</div>
+                                    </div>
+                                    <button onclick="editField('phone')" class="btn-secondary text-xs">Modifier</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="section-title text-sm mt-8">Mot de passe et authentification</div>
+                        <div class="space-y-4">
+                            <button onclick="editField('password')" class="btn-primary text-xs">Changer le mot de passe</button>
+                            <div class="label mt-6">AUTHENTIFICATION À DEUX FACTEURS</div>
+                            <p class="text-sm text-discord-text-muted mb-4">Ajoutez une couche de sécurité supplémentaire à votre compte.</p>
+                            <button onclick="toggle2FA()" class="btn-secondary text-xs">${user.settings?.twoFactorEnabled ? 'Désactiver' : 'Activer'} l'A2F</button>
+                        </div>
+
+                        <div class="mt-12 pt-8 border-t border-white/5">
+                            <div class="label text-red-500">SUPPRESSION DU COMPTE</div>
+                            <p class="text-sm text-discord-text-muted mb-4">Désactiver votre compte signifie que vous pouvez le récupérer à tout moment.</p>
+                            <div class="flex gap-4">
+                                <button onclick="deactivateAccount()" class="btn-danger text-xs">Désactiver le compte</button>
+                                <button onclick="deleteAccount()" class="border border-red-500 text-red-500 px-4 py-2 rounded text-xs hover:bg-red-500/10">Supprimer le compte</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'voice':
+                    area.innerHTML = `
+                        <div class="section-title">Voix & Vidéo</div>
+                        <div class="space-y-8">
+                            <div class="card">
+                                <div class="label">Périphérique d'entrée</div>
+                                <select class="status-select mb-4" onchange="updateVoiceSetting('inputDevice', this.value)">
+                                    <option value="default">Microphone par défaut</option>
+                                    <option value="realtek">Microphone (Realtek Audio)</option>
+                                    <option value="virtual">Virtual Audio Cable</option>
+                                </select>
+                                <div class="label">Volume d'entrée</div>
+                                <input type="range" class="w-full accent-neon-blue" min="0" max="100" value="${user.settings?.voice?.inputVolume || 80}" oninput="updateVoiceSetting('inputVolume', this.value)">
+                            </div>
+                            <div class="card">
+                                <div class="label">Traitement de la voix</div>
+                                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                                    <div>
+                                        <div class="text-sm">Suppression du bruit</div>
+                                        <div class="text-[10px] text-gray-500">Supprime les bruits de fond</div>
+                                    </div>
+                                    <input type="checkbox" ${user.settings?.voice?.noiseSuppression ? 'checked' : ''} onchange="updateVoiceSetting('noiseSuppression', this.checked)" class="accent-neon-blue">
+                                </div>
+                                <div class="flex items-center justify-between py-3">
+                                    <div>
+                                        <div class="text-sm">Annulation d'écho</div>
+                                        <div class="text-[10px] text-gray-500">Empêche vos haut-parleurs de résonner</div>
+                                    </div>
+                                    <input type="checkbox" ${user.settings?.voice?.echoCancellation ? 'checked' : ''} onchange="updateVoiceSetting('echoCancellation', this.checked)" class="accent-neon-blue">
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="label">Test du micro</div>
+                                <button onclick="testMic(this)" class="btn-primary w-full">Vérifier le micro</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'chat':
+                    area.innerHTML = `
+                        <div class="section-title">Paramètres du Chat</div>
+                        <div class="space-y-8">
+                            <div class="card">
+                                <div class="label">Affichage des médias</div>
+                                <div class="flex items-center justify-between py-3 border-b border-white/5">
+                                    <div>
+                                        <div class="text-sm">Afficher les images et GIFs</div>
+                                        <div class="text-[10px] text-gray-500">Affiche les médias directement dans le chat</div>
+                                    </div>
+                                    <input type="checkbox" ${user.settings?.chat?.showMedia !== false ? 'checked' : ''} onchange="updateChatSetting('showMedia', this.checked)" class="accent-neon-blue">
+                                </div>
+                                <div class="flex items-center justify-between py-3">
+                                    <div>
+                                        <div class="text-sm">Emojis animés</div>
+                                        <div class="text-[10px] text-gray-500">Autorise les emojis en mouvement</div>
+                                    </div>
+                                    <input type="checkbox" ${user.settings?.chat?.animatedEmojis !== false ? 'checked' : ''} onchange="updateChatSetting('animatedEmojis', this.checked)" class="accent-neon-blue">
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="label">Taille de la police du chat</div>
+                                <input type="range" class="w-full accent-neon-blue" min="12" max="20" value="${user.settings?.chat?.fontSize || 14}" oninput="updateChatSetting('fontSize', this.value)">
+                                <div class="flex justify-between text-[10px] text-discord-text-muted mt-2">
+                                    <span>12px</span>
+                                    <span>${user.settings?.chat?.fontSize || 14}px</span>
+                                    <span>20px</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'profile':
+                    window.location.href = 'profile.html?edit=true';
+                    break;
+
+                case 'nitro':
+                    area.innerHTML = `
+                        <div class="section-title">Abonnement Nitro</div>
+                        <div class="nitro-card p-8 rounded-2xl mb-8">
+                            <div class="relative z-10">
+                                <h3 class="text-2xl font-black font-orbitron text-white mb-2">LIBÉREZ LE POTENTIEL DU NEXUS</h3>
+                                <p class="text-sm text-discord-text-muted mb-6">Obtenez des badges exclusifs, des emojis animés et une limite de fichiers augmentée.</p>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div class="bg-black/40 p-4 rounded-xl border border-white/10">
+                                        <div class="text-[#ff73fa] font-bold mb-1"><i class="fas fa-upload mr-2"></i> 50MB Upload</div>
+                                        <div class="text-[10px] text-gray-500">Envoyez des fichiers plus lourds (Limite standard : 10MB).</div>
+                                    </div>
+                                    <div class="bg-black/40 p-4 rounded-xl border border-white/10">
+                                        <div class="text-[#ff73fa] font-bold mb-1"><i class="fas fa-star mr-2"></i> Badge Élite</div>
+                                        <div class="text-[10px] text-gray-500">Affichez votre statut sur votre profil.</div>
+                                    </div>
+                                </div>
+                                <div class="flex gap-4 mt-8">
+                                    <button onclick="subscribeNitro('money')" class="btn-primary flex-1" style="background: #ff73fa; color: white;">3,99€ / MOIS</button>
+                                    <button onclick="subscribeNitro('coins')" class="btn-secondary flex-1" style="border-color: #ff73fa; color: #ff73fa;">10 000 COINS / MOIS</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'appearance':
+                    const boughtThemes = user.boughtThemes || ['theme-cyberpunk'];
+                    const hasNitro = user.nitroUntil && user.nitroUntil > Date.now();
+                    const THEMES = [
+                        { id: 'theme-cyberpunk', name: 'CYBERPUNK', color: '#00f2ff', price: 0 },
+                        { id: 'theme-inferno', name: 'INFERNO', color: '#ff4d00', price: 1000 },
+                        { id: 'theme-emerald', name: 'EMERALD', color: '#00ff88', price: 1000 },
+                        { id: 'theme-void', name: 'VOID', color: '#ff00ff', price: 2500 },
+                        { id: 'theme-solar', name: 'SOLAR', color: '#ffcc00', price: 2500 },
+                        { id: 'theme-glacier', name: 'GLACIER', color: '#ffffff', price: 5000 },
+                        { id: 'theme-sakura', name: 'SAKURA', color: '#ff99cc', price: 5000 },
+                        { id: 'theme-midnight', name: 'MIDNIGHT', color: '#3366ff', price: 8000 },
+                        { id: 'theme-blood-moon', name: 'BLOOD MOON', color: '#ff0000', price: 15000, premium: true },
+                        { id: 'theme-phantom', name: 'PHANTOM', color: '#9d00ff', price: 30000, premium: true },
+                        { id: 'theme-starlight', name: 'STARLIGHT', color: '#e0e0ff', price: 50000, premium: true },
+                        { id: 'theme-gold-rush', name: 'GOLD RUSH', color: '#ffd700', price: 100000, premium: true },
+                        { id: 'theme-matrix-code', name: 'MATRIX CODE', color: '#00ff41', price: 250000, premium: true },
+                        { id: 'theme-nebula-v2', name: 'NEBULA CORE', color: '#00f2ff', price: 500000, premium: true }
+                    ];
+                    area.innerHTML = `
+                        <div class="section-title">Apparence & Thèmes</div>
+                        <div class="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 p-6 rounded-2xl border border-white/5 mb-8">
+                            <div class="flex items-center gap-4 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/20 flex items-center justify-center text-cyan-400 border border-cyan-500/30">
+                                    <i class="fas fa-palette"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron font-bold text-white text-sm">PERSONNALISATION DU NEXUS</h4>
+                                    <p class="text-[10px] text-discord-text-muted uppercase tracking-widest">Choisissez votre atmosphère digitale</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 mb-12">
+                            ${THEMES.map(t => {
+                                const isBought = boughtThemes.includes(t.id);
+                                const isActive = user.activeTheme === t.id;
+                                const isLocked = t.premium && !hasNitro;
+                                return `
+                                    <div class="group flex flex-col gap-2 p-3 rounded-2xl bg-black/40 border transition-all ${isActive ? 'border-cyan-500 shadow-[0_0_20px_rgba(0,242,255,0.3)]' : 'border-white/5 hover:border-white/10'}">
+                                        <div class="relative aspect-video rounded-xl overflow-hidden cursor-pointer" onclick="${isBought ? `setGlobalTheme('${t.id}')` : `window.location.href='shop.html'`}">
+                                            <div class="w-full h-full transition-transform group-hover:scale-105" style="background: ${t.color}">
+                                                <div class="w-full h-full flex items-center justify-center bg-black/20">
+                                                    <span class="text-[10px] font-black font-orbitron text-white/40 tracking-[0.3em] uppercase">Preview</span>
+                                                </div>
+                                            </div>
+                                            ${!isBought ? `
+                                                <div class="absolute inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center flex-col gap-2">
+                                                    <i class="fas ${t.premium ? 'fa-gem text-pink-500' : 'fa-lock text-yellow-500'} text-sm"></i>
+                                                </div>
+                                            ` : ''}
+                                        </div>
+                                        <div class="text-center mt-1">
+                                            <div class="text-[10px] font-black font-orbitron mb-3 tracking-widest ${isActive ? 'text-cyan-400' : 'text-gray-400'}" style="${!isActive && isBought ? `color: ${t.color}` : ''}">${t.name}</div>
+                                            <button onclick="${isBought ? `setGlobalTheme('${t.id}')` : `window.location.href='shop.html'`}" 
+                                                    class="w-full py-2 rounded-lg font-orbitron text-[9px] font-black transition-all ${isActive ? 'bg-cyan-500 text-black shadow-[0_0_15px_rgba(0,242,255,0.4)]' : 'bg-transparent text-cyan-500 border border-cyan-500/30 hover:bg-cyan-500/10'}">
+                                                ${isActive ? 'ACTIF' : isBought ? 'ACTIVER' : 'ACHETER'}
+                                            </button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+
+                        <div class="label mb-4">ÉCHELLE DE L'INTERFACE (ZOOM)</div>
+                        <div class="card bg-black/40 border border-white/5 p-6 rounded-2xl">
+                            <input type="range" class="w-full accent-cyan-500" min="80" max="150" value="${user.settings?.appearance?.zoom || 100}" oninput="updateZoom(this.value)">
+                            <div class="flex justify-between text-[10px] font-orbitron text-gray-500 mt-4 tracking-widest">
+                                <span>MIN (80%)</span>
+                                <span id="zoom-val" class="text-cyan-400 font-bold">${user.settings?.appearance?.zoom || 100}%</span>
+                                <span>MAX (150%)</span>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'accessibility':
+                    area.innerHTML = `
+                        <div class="section-title">Accessibilité</div>
+                        <div class="space-y-4">
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Réduction des animations</div>
+                                    <div class="text-[10px] text-discord-text-muted">Désactive les effets de mouvement et transitions</div>
+                                </div>
+                                <input type="checkbox" ${user.settings?.accessibility?.reduceMotion ? 'checked' : ''} onchange="updateAccess('reduceMotion', this.checked)" class="accent-neon-blue">
+                            </div>
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Contraste élevé</div>
+                                    <div class="text-[10px] text-discord-text-muted">Améliore la lisibilité des textes</div>
+                                </div>
+                                <input type="checkbox" ${user.settings?.accessibility?.highContrast ? 'checked' : ''} onchange="updateAccess('highContrast', this.checked)" class="accent-neon-blue">
+                            </div>
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Lecteur d'écran</div>
+                                    <div class="text-[10px] text-discord-text-muted">Optimise l'interface pour les lecteurs vocaux</div>
+                                </div>
+                                <input type="checkbox" ${user.settings?.accessibility?.screenReader ? 'checked' : ''} onchange="updateAccess('screenReader', this.checked)" class="accent-neon-blue">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'language':
+                    area.innerHTML = `
+                        <div class="section-title">Langue</div>
+                        <div class="card">
+                            <div class="label">Langue du système</div>
+                            <select class="status-select" onchange="updateLang(this.value)">
+                                <option value="fr" ${user.settings?.language === 'fr' ? 'selected' : ''}>Français</option>
+                                <option value="en" ${user.settings?.language === 'en' ? 'selected' : ''}>English</option>
+                                <option value="jp" ${user.settings?.language === 'jp' ? 'selected' : ''}>日本語 (Isekai)</option>
+                            </select>
+                        </div>
+                        <div class="card flex items-center justify-between">
+                            <div>
+                                <div class="font-bold">Traduction automatique</div>
+                                <div class="text-[10px] text-discord-text-muted">Traduire les messages du chat vers votre langue</div>
+                            </div>
+                            <input type="checkbox" checked class="accent-neon-blue">
+                        </div>
+                    `;
+                    break;
+
+                case 'activity':
+                    area.innerHTML = `
+                        <div class="section-title">Activité enregistrée</div>
+                        <div class="card flex items-center justify-between">
+                            <div>
+                                <div class="font-bold">Afficher l'activité en cours</div>
+                                <div class="text-[10px] text-discord-text-muted">Permet aux autres de voir à quoi vous jouez</div>
+                            </div>
+                            <input type="checkbox" checked class="accent-neon-blue">
+                        </div>
+                        <div class="label">Comptes connectés</div>
+                        <div class="grid grid-cols-1 gap-2">
+                            <div class="card flex items-center gap-4 py-3">
+                                <i class="fab fa-steam text-2xl"></i>
+                                <div class="flex-1 text-sm font-bold">Steam</div>
+                                <button class="btn-secondary text-[10px] px-4 py-1">Connecter</button>
+                            </div>
+                            <div class="card flex items-center gap-4 py-3">
+                                <i class="fab fa-spotify text-2xl text-green-500"></i>
+                                <div class="flex-1 text-sm font-bold">Spotify</div>
+                                <button class="btn-secondary text-[10px] px-4 py-1">Connecter</button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'security':
+                    area.innerHTML = `
+                        <div class="section-title">Contenu & Social</div>
+                        <div class="space-y-4">
+                            <div class="card">
+                                <div class="label">Filtrage des messages directs</div>
+                                <div class="space-y-3 mt-4">
+                                    <label class="flex items-center gap-3 p-3 rounded-lg bg-black/20 border border-white/5 cursor-pointer">
+                                        <input type="radio" name="filter" value="high" ${user.settings?.privacy?.contentFilter === 'high' ? 'checked' : ''} onchange="updatePrivacy('contentFilter', 'high')">
+                                        <div>
+                                            <div class="text-xs font-bold text-green-400">PROTÉGEZ-MOI</div>
+                                            <div class="text-[10px] text-gray-500">Analyse les messages de tout le monde.</div>
+                                        </div>
+                                    </label>
+                                    <label class="flex items-center gap-3 p-3 rounded-lg bg-black/20 border border-white/5 cursor-pointer">
+                                        <input type="radio" name="filter" value="medium" ${user.settings?.privacy?.contentFilter === 'medium' ? 'checked' : ''} onchange="updatePrivacy('contentFilter', 'medium')">
+                                        <div>
+                                            <div class="text-xs font-bold text-yellow-400">SOYEZ COOL</div>
+                                            <div class="text-[10px] text-gray-500">Analyse les messages sauf de mes amis.</div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Messages privés de tout le monde</div>
+                                    <div class="text-[10px] text-discord-text-muted">Autoriser les non-amis à vous contacter</div>
+                                </div>
+                                <input type="checkbox" ${user.settings?.privacy?.dmFromEveryone ? 'checked' : ''} onchange="updatePrivacy('dmFromEveryone', this.checked)" class="accent-neon-blue">
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'privacy':
+                    area.innerHTML = `
+                        <div class="section-title">Données & Confidentialité</div>
+                        <div class="card">
+                            <div class="label">Utilisation des données</div>
+                            <p class="text-[11px] text-discord-text-muted mb-4">Nous utilisons vos données pour améliorer votre expérience sur le Nexus.</p>
+                            <div class="space-y-2">
+                                <button class="btn-secondary w-full text-left flex items-center justify-between">
+                                    <span>Demander mes données</span>
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <button class="btn-danger w-full text-left flex items-center justify-between">
+                                    <span>Supprimer mes données</span>
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'devices':
+                    const devices = user.devices || [{ name: 'Session actuelle', lastSeen: Date.now(), ip: '127.0.0.1' }];
+                    area.innerHTML = `
+                        <div class="section-title">Appareils</div>
+                        <div class="space-y-3">
+                            ${devices.map(d => `
+                                <div class="card flex items-center justify-between">
+                                    <div class="flex items-center gap-4">
+                                        <i class="fas fa-desktop text-2xl opacity-50"></i>
+                                        <div>
+                                            <div class="font-bold">${d.name}</div>
+                                            <div class="text-[10px] text-discord-text-muted">${d.ip} • ${new Date(d.lastSeen).toLocaleString()}</div>
+                                        </div>
+                                    </div>
+                                    <button class="btn-secondary text-[10px] px-3 py-1">Déconnecter</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `;
+                    break;
+
+                case 'notifications':
+                    area.innerHTML = `
+                        <div class="section-title">Notifications</div>
+                        <div class="space-y-4">
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Sons des notifications</div>
+                                    <div class="text-[10px] text-discord-text-muted">Jouer un son lors d'un nouveau message</div>
+                                </div>
+                                <input type="checkbox" checked class="accent-neon-blue">
+                            </div>
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Aperçu des messages</div>
+                                    <div class="text-[10px] text-discord-text-muted">Afficher le texte dans les notifications toast</div>
+                                </div>
+                                <input type="checkbox" checked class="accent-neon-blue">
+                            </div>
+                            <div class="card flex items-center justify-between">
+                                <div>
+                                    <div class="font-bold">Notifications de mention</div>
+                                    <div class="text-[10px] text-discord-text-muted">Alerter quand quelqu'un vous mentionne (@)</div>
+                                </div>
+                                <input type="checkbox" checked class="accent-neon-blue">
+                            </div>
+                        </div>
+                    `;
+                    break;
+            }
+        }
+
+        // --- Account Field Editing ---
+        async function editField(field) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            let newValue;
+            let fieldLabel = "";
+            let icon = "fa-user-edit";
+
+            switch(field) {
+                case 'username': fieldLabel = "NOM D'UTILISATEUR"; icon = "fa-user"; break;
+                case 'email': fieldLabel = "ADRESSE E-MAIL"; icon = "fa-envelope"; break;
+                case 'phone': fieldLabel = "NUMÉRO DE TÉLÉPHONE"; icon = "fa-phone"; break;
+                case 'password': fieldLabel = "MOT DE PASSE"; icon = "fa-lock"; break;
+            }
+
+            if (field === 'password') {
+                const oldPass = await NexusModal.prompt("Veuillez saisir votre ANCIEN MOT DE PASSE :", "", "fa-shield-alt");
+                if (oldPass !== user.password) {
+                    window.showNotification("MOT DE PASSE INCORRECT");
+                    return;
+                }
+                newValue = await NexusModal.prompt("Saisissez votre NOUVEAU MOT DE PASSE :", "", "fa-key");
+            } else {
+                newValue = await NexusModal.prompt(`MODIFICATION : ${fieldLabel}`, user[field] || "", icon);
+            }
+
+            if (newValue !== null && newValue !== "") {
+                if (field === 'username') {
+                    const lowNew = newValue.toLowerCase();
+                    if (users[lowNew] && lowNew !== user.username) {
+                        window.showNotification("CET IDENTIFIANT EST DÉJÀ UTILISÉ");
+                        return;
+                    }
+                    const oldUsername = user.username;
+                    users[lowNew] = { ...user, username: lowNew, displayName: newValue };
+                    if (lowNew !== oldUsername) delete users[oldUsername];
+                    Auth.saveUsers(users);
+                    Auth.setCurrentUser(users[lowNew]);
+                    window.location.reload();
+                } else {
+                    user[field] = newValue;
+                    Auth.saveUsers(users);
+                    Auth.setCurrentUser(user);
+                    window.showNotification(`${fieldLabel} MIS À JOUR`);
+                    renderSection('my-account');
+                }
+            }
+        }
+
+        // --- Premium Systems ---
+        function subscribeNitro(type) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if (type === 'coins') {
+                if ((user.coins || 0) < 10000) {
+                    window.showNotification("PAS ASSEZ DE COINS (10 000 REQUIS)");
+                    return;
+                }
+                user.coins -= 10000;
+            }
+            user.settings.nitroActive = true;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            window.showNotification("ABONNEMENT NITRO ACTIVÉ !");
+            renderSection('nitro');
+        }
+
+        function setGlobalTheme(id) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            user.activeTheme = id;
+            Auth.saveUsers(users);
+            
+            // Mettre à jour currentUser dans le localStorage pour common.js
+            localStorage.setItem('nexus_current_user', JSON.stringify(user));
+            
+            document.body.className = id;
+            window.showNotification("THÈME APPLIQUÉ");
+            renderSection('appearance');
+            
+            // Notifier les autres composants
+            window.dispatchEvent(new Event('storage'));
+        }
+
+        function updateZoom(val) {
+            const z = document.getElementById('zoom-val');
+            if (z) z.innerText = val + '%';
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if(!user.settings.appearance) user.settings.appearance = {};
+            user.settings.appearance.zoom = parseInt(val);
+            Auth.saveUsers(users);
+            document.documentElement.style.zoom = val + '%';
+        }
+
+        function updatePrivacy(key, val) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if(!user.settings.privacy) user.settings.privacy = {};
+            user.settings.privacy[key] = val;
+            Auth.saveUsers(users);
+            window.showNotification("PARAMÈTRE MIS À JOUR");
+        }
+
+        function updateAccess(key, val) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if(!user.settings.accessibility) user.settings.accessibility = {};
+            user.settings.accessibility[key] = val;
+            Auth.saveUsers(users);
+            window.showNotification("ACCESSIBILITÉ MISE À JOUR");
+        }
+
+        function updateLang(val) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            user.settings.language = val;
+            Auth.saveUsers(users);
+            window.showNotification("LANGUE CHANGÉE : " + val.toUpperCase());
+            window.location.reload();
+        }
+
+        function updateVoiceSetting(key, val) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if(!user.settings.voice) user.settings.voice = {};
+            user.settings.voice[key] = val;
+            Auth.saveUsers(users);
+            window.showNotification("RÉGLAGE VOIX MIS À JOUR");
+        }
+
+        function updateChatSetting(key, val) {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            if(!user.settings.chat) user.settings.chat = {};
+            user.settings.chat[key] = val;
+            Auth.saveUsers(users);
+            window.showNotification("RÉGLAGE CHAT MIS À JOUR");
+        }
+
+        function testMic(btn) {
+            btn.innerText = "ÉCOUTE EN COURS...";
+            btn.classList.add('animate-pulse');
+            setTimeout(() => {
+                btn.innerText = "VÉRIFIER LE MICRO";
+                btn.classList.remove('animate-pulse');
+                window.showNotification("MICROPHONE OPÉRATIONNEL");
+            }, 3000);
+        }
+
+        function toggle2FA() {
+            const users = Auth.getUsers();
+            const user = users[currentUser.username];
+            user.settings.twoFactorEnabled = !user.settings.twoFactorEnabled;
+            Auth.saveUsers(users);
+            window.showNotification(user.settings.twoFactorEnabled ? "A2F ACTIVÉE" : "A2F DÉSACTIVÉE");
+            renderSection('my-account');
+        }
+
+        function logout() {
+            Auth.logout();
+            window.location.href = 'auth.html';
+        }
+
+        window.onload = () => {
+            renderSection('my-account');
+        };
+    </script>
+</body>
+</html>

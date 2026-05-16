@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEKAI NEXUS - Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-panel border-b border-opacity-20">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 neon-border flex items-center justify-center rotate-45">
+                <i class="fas fa-cube -rotate-45 text-cyan-400"></i>
+            </div>
+            <span class="text-xl font-bold font-orbitron neon-text">ISEKAI NEXUS</span>
+        </a>
+        <div class="relative group">
+            <button id="menu-toggle" class="w-12 h-12 flex items-center justify-center neon-border rounded-lg bg-black/50 hover:bg-cyan-500/20 transition-all">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div id="nav-menu" class="hidden absolute top-14 right-0 w-64 glass-panel p-4 neon-border animate-fadeIn">
+                <nav class="flex flex-col gap-2">
+                    <a href="index.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-home w-5"></i> ACCUEIL
+                    </a>
+                    <a href="roblox.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-gamepad w-5"></i> ROBLOX
+                    </a>
+                    <a href="discord.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fab fa-discord w-5"></i> DISCORD
+                    </a>
+                    <a href="chat.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-comments w-5"></i> NEXUS CHAT
+                    </a>
+                    <a href="games.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-puzzle-piece w-5"></i> ARCADE
+                    </a>
+                    <a href="profile.html" class="p-3 hover:bg-purple-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm text-purple-400">
+                        <i class="fas fa-id-card w-5"></i> MON PROFIL
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="pt-32 min-h-screen px-6 pb-24 animate-fadeIn">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-4xl font-bold font-orbitron mb-2">NEXUS MARKET</h2>
+                    <p class="text-cyan-400 font-orbitron tracking-widest uppercase text-sm">Upgrade your digital existence</p>
+                </div>
+                <div class="glass-panel px-6 py-3 neon-border flex items-center gap-4">
+                    <span class="text-gray-500 font-orbitron text-xs">SOLDE ACTUEL</span>
+                    <span id="shop-coins" class="text-2xl font-bold font-orbitron text-yellow-400">
+                        <i class="fas fa-coins mr-2"></i>0
+                    </span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                <!-- Nexus Boost (Nitro) -->
+                <section class="md:col-span-2">
+                    <div class="glass-panel p-8 border-2 border-pink-500/50 bg-gradient-to-br from-pink-500/10 to-purple-500/10 rounded-3xl relative overflow-hidden group">
+                        <div class="absolute -top-24 -right-24 w-64 h-64 bg-pink-500/20 rounded-full blur-3xl group-hover:bg-pink-500/30 transition-all"></div>
+                        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8">
+                            <div class="w-24 h-24 bg-pink-500/20 rounded-2xl flex items-center justify-center text-5xl text-pink-500 shadow-[0_0_30px_rgba(236,72,153,0.3)]">
+                                <i class="fas fa-gem animate-pulse"></i>
+                            </div>
+                            <div class="flex-1 text-center md:text-left">
+                                <h3 class="text-3xl font-bold font-orbitron text-white mb-2 tracking-tighter">NEXUS BOOST <span class="text-pink-500">PREMIUM</span></h3>
+                                <p class="text-gray-400 font-rajdhani text-lg mb-4">Débloquez la puissance ultime du Nexus : Envoi de fichiers, badges exclusifs, thèmes premium et plus encore.</p>
+                                <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                                    <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-[10px] font-orbitron border border-pink-500/30">FICHIERS 50MB</span>
+                                    <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-[10px] font-orbitron border border-pink-500/30">GIFS ANIMÉS</span>
+                                    <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-[10px] font-orbitron border border-pink-500/30">BADGE GEMME</span>
+                                    <span class="px-3 py-1 bg-pink-500/20 text-pink-400 rounded-full text-[10px] font-orbitron border border-pink-500/30">SHOP RÉDUCTION</span>
+                                </div>
+                            </div>
+                            <div class="shrink-0 flex flex-col items-center gap-3">
+                                <div class="text-center">
+                                    <div class="text-[10px] font-orbitron text-gray-500 uppercase">Abonnement 30 Jours</div>
+                                    <div class="text-2xl font-bold font-orbitron text-yellow-400"><i class="fas fa-coins mr-2"></i>10,000</div>
+                                </div>
+                                <button id="buy-nitro-btn" class="px-12 py-4 bg-pink-600 hover:bg-pink-500 text-white font-orbitron font-bold rounded-xl transition-all shadow-[0_0_25px_rgba(219,39,119,0.4)] hover:scale-105 active:scale-95">
+                                    BOOSTER MAINTENANT
+                                </button>
+                                <div id="nitro-status" class="text-[9px] font-orbitron text-pink-400 uppercase tracking-widest hidden">Boost Actif jusqu'au : <span id="nitro-date">--/--/--</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Snake Skins -->
+                <section>
+                    <h3 class="text-xl font-orbitron mb-6 flex items-center gap-3 text-green-400">
+                        <i class="fas fa-snake"></i> CYBER SNAKE SKINS
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4" id="snake-items">
+                        <!-- Items will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Tetris Shapes -->
+                <section>
+                    <h3 class="text-xl font-orbitron mb-6 flex items-center gap-3 text-cyan-400">
+                        <i class="fas fa-shapes"></i> TETRIS PROTOCOL SHAPES
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4" id="tetris-items">
+                        <!-- Items will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Profile Effects -->
+                <section>
+                    <h3 class="text-xl font-orbitron mb-6 flex items-center gap-3 text-purple-400">
+                        <i class="fas fa-magic"></i> EFFETS DE PROFIL
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4" id="effect-items">
+                        <!-- Items will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Avatar Decorations -->
+                <section>
+                    <h3 class="text-xl font-orbitron mb-6 flex items-center gap-3 text-pink-400">
+                        <i class="fas fa-crown"></i> DÉCORATIONS D'AVATAR
+                    </h3>
+                    <div class="grid grid-cols-1 gap-4" id="deco-items">
+                        <!-- Items will be injected here -->
+                    </div>
+                </section>
+
+                <!-- Site Themes -->
+                <section class="md:col-span-2">
+                    <h3 class="text-xl font-orbitron mb-6 flex items-center gap-3 text-cyan-500">
+                        <i class="fas fa-palette"></i> THÈMES DE L'INTERFACE
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="theme-items">
+                        <!-- Items will be injected here -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <script src="auth.js"></script>
+    <script src="common.js"></script>
+    <script>
+        const snakeSkins = [
+            { id: 'skin-green', name: 'EMERALD CORE', color: '#00ff88', price: 0, desc: 'Skin par défaut du Nexus.' },
+            { id: 'skin-cyan', name: 'NEON WAVE', color: '#00f2ff', price: 5, desc: 'Une lueur cyan pulsante.' },
+            { id: 'skin-red', name: 'INFERNO', color: '#ff0000', price: 10, desc: 'La puissance du feu digital.' },
+            { id: 'skin-purple', name: 'VOID WALKER', color: '#7000ff', price: 15, desc: 'Directement venu du néant.' },
+            { id: 'skin-gold', name: 'DIVINE CODE', color: '#ffea00', price: 50, desc: 'L\'élégance suprême de l\'Isekai.' }
+        ];
+
+        const tetrisShapes = [
+            { id: 'shape-standard', name: 'STANDARD BLOCKS', price: 0, desc: 'Formes géométriques classiques.' },
+            { id: 'shape-plus', name: 'PLUS PIECE', price: 20, desc: 'Ajoute la pièce en forme de + au jeu.' },
+            { id: 'shape-big-i', name: 'MEGA-I PIECE', price: 30, desc: 'Une pièce I encore plus longue.' },
+            { id: 'shape-star', name: 'STAR PIECE', price: 50, desc: 'La pièce légendaire en forme d\'étoile.' }
+        ];
+
+        const profileEffects = [
+            { id: 'effect-none', name: 'AUCUN', price: 0, desc: 'Pas d\'effet visuel.' },
+            { id: 'effect-glitch', name: 'MATRIX GLITCH', price: 500, desc: 'Distorsion numérique ultra-réaliste.' },
+            { id: 'effect-neon-rain', name: 'NEON SCANLINES', price: 1000, desc: 'Effet de scanlines et pluie de pixels.' },
+            { id: 'effect-fireworks', name: 'NEXUS PULSE', price: 2000, desc: 'Pulsations de données dorées.' },
+            { id: 'effect-nebula', name: 'NEBULA VORTEX', price: 5000, desc: 'Vortex cosmique animé (Nexus Boost Requis)', premium: true }
+        ];
+
+        const avatarDecorations = [
+            { id: 'deco-none', name: 'AUCUN', price: 0, desc: 'Pas de décoration.' },
+            { id: 'deco-cyber-ears', name: 'CYBER EARS 3D', price: 300, desc: 'Oreilles robotiques ultra-réalistes.' },
+            { id: 'deco-halo', name: 'HALO DIVIN 3D', price: 800, desc: 'Anneau de lumière flottant animé.' },
+            { id: 'deco-fire-spirit', name: 'ESPRIT DU FEU', price: 1200, desc: 'Flammes spectrales entourant l\'avatar.' },
+            { id: 'deco-sakura-petals', name: 'SAKURA FLOW', price: 1500, desc: 'Chute de pétales de cerisier.' },
+            { id: 'deco-tech-mask-v2', name: 'TECH MASK PRO', price: 2000, desc: 'Masque cybernétique avec HUD intégré.' },
+            { id: 'deco-crown-animated', name: 'COURONNE ANIMÉE', price: 5000, desc: 'Couronne flottante (Nexus Boost Requis)', premium: true }
+        ];
+
+        const siteThemes = [
+            { id: 'theme-cyberpunk', name: 'CYBERPUNK', price: 0, color: '#00f2ff' },
+            { id: 'theme-inferno', name: 'INFERNO', price: 1000, color: '#ff4d00' },
+            { id: 'theme-emerald', name: 'EMERALD', price: 1000, color: '#00ff88' },
+            { id: 'theme-void', name: 'VOID', price: 2500, color: '#ff00ff' },
+            { id: 'theme-solar', name: 'SOLAR', price: 2500, color: '#ffcc00' },
+            { id: 'theme-glacier', name: 'GLACIER', price: 5000, color: '#ffffff' },
+            { id: 'theme-sakura', name: 'SAKURA', price: 5000, color: '#ff99cc' },
+            { id: 'theme-midnight', name: 'MIDNIGHT', price: 8000, color: '#3366ff' },
+            { id: 'theme-blood-moon', name: 'BLOOD MOON', price: 15000, color: '#ff0000', premium: true },
+            { id: 'theme-phantom', name: 'PHANTOM', price: 30000, color: '#9d00ff', premium: true },
+            { id: 'theme-starlight', name: 'STARLIGHT', price: 50000, color: '#e0e0ff', premium: true },
+            { id: 'theme-gold-rush', name: 'GOLD RUSH', price: 100000, color: '#ffd700', premium: true },
+            { id: 'theme-matrix-code', name: 'MATRIX CODE', price: 250000, color: '#00ff41', premium: true },
+            { id: 'theme-nebula-v2', name: 'NEBULA CORE', price: 500000, color: '#00f2ff', premium: true }
+        ];
+
+        function initShop() {
+            const currentUser = Auth.getCurrentUser();
+            if (!currentUser) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            const users = Auth.getUsers();
+            const userData = users[currentUser.username];
+            const hasNitro = userData.nitroUntil && userData.nitroUntil > Date.now();
+            const coins = userData.coins || 0;
+            document.getElementById('shop-coins').innerHTML = `<i class="fas fa-coins mr-2"></i>${coins}`;
+
+            const boughtSkins = userData.boughtSnakeSkins || ['skin-green'];
+            const activeSkin = userData.activeSnakeSkinId || 'skin-green';
+
+            const boughtShapes = userData.boughtTetrisShapes || ['shape-standard'];
+            const activeShape = userData.activeTetrisShapeId || 'shape-standard';
+
+            const boughtEffects = userData.boughtProfileEffects || ['effect-none'];
+            const activeEffect = userData.activeProfileEffectId || 'effect-none';
+
+            const boughtDecos = userData.boughtAvatarDecos || ['deco-none'];
+            const activeDeco = userData.activeAvatarDecoId || 'deco-none';
+
+            const boughtThemes = userData.boughtThemes || ['theme-cyberpunk'];
+            const activeTheme = userData.activeTheme || 'theme-cyberpunk';
+
+            // Handle Nitro Status
+            const nitroStatus = document.getElementById('nitro-status');
+            const nitroDate = document.getElementById('nitro-date');
+            const buyNitroBtn = document.getElementById('buy-nitro-btn');
+            
+            if (hasNitro) {
+                nitroStatus.classList.remove('hidden');
+                nitroDate.innerText = new Date(userData.nitroUntil).toLocaleDateString();
+                buyNitroBtn.innerText = 'RENOUVELER LE BOOST';
+            } else {
+                nitroStatus.classList.add('hidden');
+                buyNitroBtn.innerText = 'BOOSTER MAINTENANT';
+            }
+
+            buyNitroBtn.onclick = () => {
+                const res = Auth.buyNitro();
+                window.showNotification(res.message);
+                if (res.success) {
+                    initShop();
+                    window.dispatchEvent(new Event('storage'));
+                }
+            };
+
+            // Render Snake Skins
+            const snakeContainer = document.getElementById('snake-items');
+            if (snakeContainer) {
+                snakeContainer.innerHTML = snakeSkins.map(skin => {
+                    const isBought = boughtSkins.includes(skin.id);
+                    const isActive = activeSkin === skin.id;
+                    return `
+                        <div class="glass-panel p-4 neon-border flex items-center justify-between group hover:bg-white/5 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded border-2 flex items-center justify-center" style="border-color: ${skin.color}; background: ${skin.color}20">
+                                    <div class="w-6 h-6" style="background: ${skin.color}; box-shadow: 0 0 10px ${skin.color}"></div>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-sm">${skin.name}</h4>
+                                    <p class="text-[10px] text-gray-500">${skin.desc}</p>
+                                </div>
+                            </div>
+                            <button onclick="${isBought ? `equipSkin('${skin.id}', '${skin.color}')` : `buySkin('${skin.id}', ${skin.price})`}" 
+                                    class="px-4 py-2 font-orbitron text-xs rounded transition-all ${isActive ? 'bg-green-500 text-black' : isBought ? 'border border-green-500 text-green-500 hover:bg-green-500/20' : 'border border-yellow-500 text-yellow-500 hover:bg-yellow-500/20'}">
+                                ${isActive ? 'ÉQUIPÉ' : isBought ? 'ÉQUIPER' : `<i class="fas fa-coins mr-1"></i>${skin.price}`}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Tetris Shapes
+            const tetrisContainer = document.getElementById('tetris-items');
+            if (tetrisContainer) {
+                tetrisContainer.innerHTML = tetrisShapes.map(shape => {
+                    const isBought = boughtShapes.includes(shape.id);
+                    const isActive = activeShape === shape.id;
+                    return `
+                        <div class="glass-panel p-4 neon-border flex items-center justify-between group hover:bg-white/5 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded border-2 border-cyan-500/30 flex items-center justify-center bg-cyan-500/10">
+                                    <i class="fas fa-shapes text-cyan-400"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-orbitron text-sm">${shape.name}</h4>
+                                    <p class="text-[10px] text-gray-500">${shape.desc}</p>
+                                </div>
+                            </div>
+                            <button onclick="${isBought ? `equipShape('${shape.id}')` : `buyShape('${shape.id}', ${shape.price})`}"
+                                    class="px-4 py-2 font-orbitron text-xs rounded transition-all ${isActive ? 'bg-cyan-500 text-black' : isBought ? 'border border-cyan-500 text-cyan-500 hover:bg-cyan-500/20' : 'border border-yellow-500 text-yellow-500 hover:bg-yellow-500/20'}">
+                                ${isActive ? 'ÉQUIPÉ' : isBought ? 'ÉQUIPER' : `<i class="fas fa-coins mr-1"></i>${shape.price}`}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Effects
+            const effectContainer = document.getElementById('effect-items');
+            if (effectContainer) {
+                effectContainer.innerHTML = profileEffects.map(effect => {
+                    const isBought = boughtEffects.includes(effect.id);
+                    const isActive = activeEffect === effect.id;
+                    const canBuy = !effect.premium || hasNitro;
+                    return `
+                        <div class="glass-panel p-4 neon-border flex items-center justify-between group hover:bg-white/5 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded border-2 border-purple-500/30 flex items-center justify-center bg-purple-500/10">
+                                    <i class="fas fa-magic text-purple-400"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-orbitron text-sm">${effect.name}</h4>
+                                        ${effect.premium ? '<i class="fas fa-gem text-[8px] text-pink-500" title="Premium Required"></i>' : ''}
+                                    </div>
+                                    <p class="text-[10px] text-gray-500">${effect.desc}</p>
+                                </div>
+                            </div>
+                            <button onclick="${isBought ? `equipEffect('${effect.id}')` : `buyEffect('${effect.id}', ${effect.price}, ${effect.premium || false})`}"
+                                    class="px-4 py-2 font-orbitron text-xs rounded transition-all ${isActive ? 'bg-purple-500 text-black' : isBought ? 'border border-purple-500 text-purple-500 hover:bg-purple-500/20' : 'border border-yellow-500 text-yellow-500 hover:bg-yellow-500/20'}">
+                                ${isActive ? 'ÉQUIPÉ' : isBought ? 'ÉQUIPER' : `<i class="fas fa-coins mr-1"></i>${effect.price}`}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Avatar Decos
+            const decoContainer = document.getElementById('deco-items');
+            if (decoContainer) {
+                decoContainer.innerHTML = avatarDecorations.map(deco => {
+                    const isBought = boughtDecos.includes(deco.id);
+                    const isActive = activeDeco === deco.id;
+                    const canBuy = !deco.premium || hasNitro;
+                    return `
+                        <div class="glass-panel p-4 neon-border flex items-center justify-between group hover:bg-white/5 transition-all">
+                            <div class="flex items-center gap-4">
+                                <div class="w-12 h-12 rounded border-2 border-pink-500/30 flex items-center justify-center bg-pink-500/10">
+                                    <i class="fas fa-crown text-pink-400"></i>
+                                </div>
+                                <div>
+                                    <div class="flex items-center gap-2">
+                                        <h4 class="font-orbitron text-sm">${deco.name}</h4>
+                                        ${deco.premium ? '<i class="fas fa-gem text-[8px] text-pink-500" title="Premium Required"></i>' : ''}
+                                    </div>
+                                    <p class="text-[10px] text-gray-500">${deco.desc}</p>
+                                </div>
+                            </div>
+                            <button onclick="${isBought ? `equipDeco('${deco.id}')` : `buyDeco('${deco.id}', ${deco.price}, ${deco.premium || false})`}"
+                                    class="px-4 py-2 font-orbitron text-xs rounded transition-all ${isActive ? 'bg-pink-500 text-black' : isBought ? 'border border-pink-500 text-pink-500 hover:bg-pink-500/20' : !canBuy ? 'bg-gray-800 text-gray-500 cursor-not-allowed' : 'border border-yellow-500 text-yellow-500 hover:bg-yellow-500/20'}">
+                                ${isActive ? 'ÉQUIPÉ' : isBought ? 'ÉQUIPER' : !canBuy ? 'BOOST REQUIS' : `<i class="fas fa-coins mr-1"></i>${deco.price}`}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Render Themes
+            const themeContainer = document.getElementById('theme-items');
+            if (themeContainer) {
+                themeContainer.innerHTML = siteThemes.map(theme => {
+                    const isBought = boughtThemes.includes(theme.id);
+                    const isActive = activeTheme === theme.id;
+                    return `
+                        <div class="glass-panel p-4 neon-border flex flex-col gap-4 group hover:bg-white/5 transition-all text-center">
+                            <div class="w-full aspect-video rounded border border-white/10 flex items-center justify-center relative overflow-hidden" style="background: ${theme.color}20">
+                                <div class="w-12 h-12 rounded-full blur-xl" style="background: ${theme.color}"></div>
+                                <div class="absolute inset-0 flex items-center justify-center font-orbitron text-[10px] text-white/50">PREVIEW</div>
+                            </div>
+                            <h4 class="font-orbitron text-sm" style="color: ${theme.color}">${theme.name}</h4>
+                            <button onclick="${isBought ? `equipTheme('${theme.id}')` : `buyTheme('${theme.id}', ${theme.price})`}"
+                                    class="w-full py-2 font-orbitron text-xs rounded transition-all ${isActive ? 'bg-cyan-500 text-black' : isBought ? 'border border-cyan-500 text-cyan-500 hover:bg-cyan-500/20' : 'border border-yellow-500 text-yellow-500 hover:bg-yellow-500/20'}">
+                                ${isActive ? 'ACTIF' : isBought ? 'ACTIVER' : `<i class="fas fa-coins mr-1"></i>${theme.price}`}
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        window.buySkin = (id, price) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtSnakeSkins) user.boughtSnakeSkins = ['skin-green'];
+                user.boughtSnakeSkins.push(id);
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                initShop();
+                window.showNotification('SKIN ACHETÉ !');
+                window.dispatchEvent(new Event('storage'));
+            } else {
+                window.showNotification('CRÉDITS INSUFFISANTS');
+            }
+        };
+
+        window.equipSkin = (id, color) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            user.activeSnakeSkinId = id;
+            user.activeSnakeSkinColor = color;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            initShop();
+            window.showNotification('SKIN ÉQUIPÉ');
+        };
+
+        window.buyShape = (id, price) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtTetrisShapes) user.boughtTetrisShapes = ['shape-standard'];
+                user.boughtTetrisShapes.push(id);
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                initShop();
+                window.showNotification('FORME DÉBLOQUÉE !');
+                window.dispatchEvent(new Event('storage'));
+            } else {
+                window.showNotification('CRÉDITS INSUFFISANTS');
+            }
+        };
+
+        window.equipShape = (id) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            user.activeTetrisShapeId = id;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            initShop();
+            window.showNotification('FORME ACTIVÉE');
+        };
+
+        window.buyEffect = (id, price, premium) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            const hasNitro = user.nitroUntil && user.nitroUntil > Date.now();
+
+            if (premium && !hasNitro) {
+                window.showNotification('NEXUS BOOST REQUIS !');
+                return;
+            }
+
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtProfileEffects) user.boughtProfileEffects = ['effect-none'];
+                user.boughtProfileEffects.push(id);
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                initShop();
+                window.showNotification('EFFET ACHETÉ !');
+                window.dispatchEvent(new Event('storage'));
+            } else {
+                window.showNotification('CRÉDITS INSUFFISANTS');
+            }
+        };
+
+        window.equipEffect = (id) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            user.activeProfileEffectId = id;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            initShop();
+            window.showNotification('EFFET ÉQUIPÉ');
+        };
+
+        window.buyDeco = (id, price, premium) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            const hasNitro = user.nitroUntil && user.nitroUntil > Date.now();
+
+            if (premium && !hasNitro) {
+                window.showNotification('NEXUS BOOST REQUIS !');
+                return;
+            }
+
+            if (user.coins >= price) {
+                user.coins -= price;
+                if (!user.boughtAvatarDecos) user.boughtAvatarDecos = ['deco-none'];
+                user.boughtAvatarDecos.push(id);
+                Auth.saveUsers(users);
+                Auth.setCurrentUser(user);
+                initShop();
+                window.showNotification('DÉCORATION ACHETÉE !');
+                window.dispatchEvent(new Event('storage'));
+            } else {
+                window.showNotification('CRÉDITS INSUFFISANTS');
+            }
+        };
+
+        window.equipDeco = (id) => {
+            const users = Auth.getUsers();
+            const currentUser = Auth.getCurrentUser();
+            const user = users[currentUser.username];
+            user.activeAvatarDecoId = id;
+            Auth.saveUsers(users);
+            Auth.setCurrentUser(user);
+            initShop();
+            window.showNotification('DÉCORATION ÉQUIPÉE');
+        };
+
+        window.buyTheme = (id, price) => {
+            const currentUser = Auth.getCurrentUser();
+            const users = Auth.getUsers();
+            const userData = users[currentUser.username];
+            const theme = siteThemes.find(t => t.id === id);
+            
+            if (theme && theme.premium && !(userData.nitroUntil && userData.nitroUntil > Date.now())) {
+                window.showNotification('NEXUS BOOST REQUIS POUR CE THÈME !');
+                return;
+            }
+
+            const res = Auth.buyTheme(id, price);
+            window.showNotification(res.message);
+            if (res.success) {
+                initShop();
+                window.dispatchEvent(new Event('storage'));
+            }
+        };
+
+        window.equipTheme = (id) => {
+            const success = Auth.selectTheme(id);
+            if (success) {
+                document.body.className = id;
+                initShop();
+                window.showNotification("THÈME ACTIVÉ");
+                window.dispatchEvent(new Event('storage'));
+            }
+        };
+
+        initShop();
+        window.addEventListener('storage', initShop);
+    </script>
+</body>
+</html>

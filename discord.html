@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISEKAI NEXUS - Discord Scanner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-cyberpunk">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 px-6 py-4 flex justify-between items-center glass-panel border-b border-opacity-20">
+        <a href="index.html" class="flex items-center gap-3">
+            <div class="w-10 h-10 neon-border flex items-center justify-center rotate-45">
+                <i class="fas fa-cube -rotate-45 text-cyan-400"></i>
+            </div>
+            <span class="text-xl font-bold font-orbitron neon-text">ISEKAI NEXUS</span>
+        </a>
+        <div class="relative group">
+            <button id="menu-toggle" class="w-12 h-12 flex items-center justify-center neon-border rounded-lg bg-black/50 hover:bg-cyan-500/20 transition-all">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+            <div id="nav-menu" class="hidden absolute top-14 right-0 w-64 glass-panel p-4 neon-border animate-fadeIn">
+                <nav class="flex flex-col gap-2">
+                    <a href="index.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-home w-5"></i> ACCUEIL
+                    </a>
+                    <a href="roblox.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-gamepad w-5"></i> ROBLOX
+                    </a>
+                    <a href="discord.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm text-cyan-400">
+                        <i class="fab fa-discord w-5"></i> DISCORD
+                    </a>
+                    <a href="chat.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-comments w-5"></i> NEXUS CHAT
+                    </a>
+                    <a href="games.html" class="p-3 hover:bg-cyan-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm">
+                        <i class="fas fa-puzzle-piece w-5"></i> ARCADE
+                    </a>
+                    <a href="shop.html" class="p-3 hover:bg-yellow-500/20 rounded transition-all flex items-center gap-3 font-orbitron text-sm text-yellow-400">
+                        <i class="fas fa-shopping-cart w-5"></i> NEXUS SHOP
+                    </a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Settings Overlay -->
+    <div id="settings-panel" class="hidden fixed inset-0 z-[60] flex items-center justify-center bg-black/80 backdrop-blur-sm">
+        <div class="w-full max-w-md glass-panel p-8 neon-border relative">
+            <button id="close-settings" class="absolute top-4 right-4 text-white/50 hover:text-white"><i class="fas fa-times text-xl"></i></button>
+            <h2 class="text-2xl font-orbitron mb-6 neon-text text-center">INTERFACE CONFIG</h2>
+            <div class="space-y-6">
+                <div>
+                    <label class="block text-sm font-orbitron mb-3 text-cyan-400">THEME VISUEL</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button class="theme-btn p-3 rounded border border-cyan-500/30 hover:bg-cyan-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-cyberpunk">CYBERPUNK</button>
+                        <button class="theme-btn p-3 rounded border border-red-500/30 hover:bg-red-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-inferno">INFERNO</button>
+                        <button class="theme-btn p-3 rounded border border-green-500/30 hover:bg-green-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-emerald">EMERALD</button>
+                        <button class="theme-btn p-3 rounded border border-purple-500/30 hover:bg-purple-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-void">VOID</button>
+                        <button class="theme-btn p-3 rounded border border-yellow-500/30 hover:bg-yellow-500/20 text-[10px] font-orbitron transition-all" data-theme="theme-solar">SOLAR</button>
+                        <button class="theme-btn p-3 rounded border border-blue-200/30 hover:bg-blue-200/20 text-[10px] font-orbitron transition-all" data-theme="theme-glacier">GLACIER</button>
+                        <button class="theme-btn p-3 rounded border border-pink-400/30 hover:bg-pink-400/20 text-[10px] font-orbitron transition-all" data-theme="theme-sakura">SAKURA</button>
+                        <button class="theme-btn p-3 rounded border border-blue-800/30 hover:bg-blue-800/20 text-[10px] font-orbitron transition-all" data-theme="theme-midnight">MIDNIGHT</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="pt-32 min-h-screen px-6 pb-12 animate-fadeIn">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex items-center gap-4 mb-12">
+                <i class="fab fa-discord text-4xl text-indigo-400"></i>
+                <h2 class="text-4xl font-bold font-orbitron text-indigo-400">DISCORD INTELLIGENCE</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <!-- ID Scanner Input -->
+                <div class="lg:col-span-1 glass-panel p-8 neon-border flex flex-col justify-center h-fit border-indigo-500/50 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
+                    <h3 class="text-xl mb-6 font-orbitron text-indigo-400 flex items-center gap-3">
+                        <i class="fas fa-fingerprint"></i> ID SCANNER
+                    </h3>
+                    <p class="text-[10px] text-gray-500 mb-6 font-orbitron uppercase tracking-widest">Intercepter les métadonnées d'un utilisateur Discord</p>
+                    <form id="discord-search-form" class="flex flex-col gap-4">
+                        <div class="relative">
+                            <i class="fas fa-id-card absolute left-4 top-1/2 -translate-y-1/2 text-indigo-400/50"></i>
+                            <input type="text" id="discord-id" placeholder="USER ID..." class="w-full bg-black/60 border border-indigo-500/30 rounded-lg pl-12 pr-4 py-3 focus:outline-none focus:border-indigo-400 transition-all font-orbitron text-sm text-white placeholder:text-gray-700">
+                        </div>
+                        <div class="flex gap-2">
+                            <button type="submit" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white font-orbitron py-3 rounded-lg transition-all shadow-[0_0_15px_rgba(99,102,241,0.3)] flex items-center justify-center gap-2 group">
+                                <i class="fas fa-search group-hover:scale-110 transition-transform"></i> ANALYSER
+                            </button>
+                            <button type="button" id="demo-btn" class="px-4 bg-white/5 border border-white/10 hover:bg-white/10 rounded-lg text-indigo-400 transition-all" title="Utiliser un ID de démo">
+                                <i class="fas fa-flask"></i>
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-8 space-y-4">
+                        <h4 class="text-[10px] font-orbitron text-gray-600 uppercase tracking-widest">IDs Recommandés</h4>
+                        <div class="grid grid-cols-1 gap-2">
+                            <button onclick="fillId('155149108183695360')" class="text-left text-[10px] font-orbitron p-2 border border-white/5 rounded hover:bg-indigo-500/10 hover:border-indigo-500/30 transition-all text-gray-500 hover:text-indigo-400">
+                                <i class="fas fa-link mr-2"></i> ID: 155149108183695360 (Wumpus)
+                            </button>
+                            <button onclick="fillId('235148962103951360')" class="text-left text-[10px] font-orbitron p-2 border border-white/5 rounded hover:bg-indigo-500/10 hover:border-indigo-500/30 transition-all text-gray-500 hover:text-indigo-400">
+                                <i class="fas fa-link mr-2"></i> ID: 235148962103951360 (Example)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Hacking Console Effect -->
+                    <div id="hacking-console" class="hidden mt-6 bg-black/80 rounded border border-indigo-500/30 p-3 font-mono text-[10px] text-indigo-400 h-32 overflow-hidden">
+                        <div id="console-lines"></div>
+                    </div>
+                </div>
+
+                <!-- Result Panel -->
+                <div id="discord-result" class="hidden lg:col-span-2 glass-panel neon-border flex flex-col animate-fadeIn overflow-hidden">
+                    <!-- Banner -->
+                    <div id="discord-banner" class="h-48 w-full bg-indigo-900 relative">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                        <div class="absolute -bottom-12 left-8 flex items-end gap-6">
+                            <div class="relative">
+                                <div class="w-32 h-32 rounded-full border-4 border-[#050505] overflow-hidden bg-black shadow-2xl">
+                                    <img id="discord-avatar" src="" alt="Avatar" class="w-full h-full object-cover">
+                                </div>
+                                <div id="discord-status-indicator" class="absolute bottom-2 right-2 w-8 h-8 rounded-full border-4 border-[#050505] bg-gray-500"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-16 px-8 pb-8">
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <h3 id="discord-username" class="text-4xl font-bold font-orbitron neon-text">USER_NAME</h3>
+                                <div id="discord-tag" class="text-lg text-gray-500 font-orbitron">#0000</div>
+                                <div id="discord-full-id" class="text-[10px] text-gray-600 font-orbitron mt-1">ID: 000000000000000000</div>
+                            </div>
+                            <div id="discord-badges" class="flex gap-2 bg-black/40 p-3 rounded-lg border border-white/5">
+                                <!-- Badges will be injected here -->
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                            <div class="glass-panel p-5 border border-white/5 bg-white/[0.02]">
+                                <div class="text-[10px] text-indigo-400 font-orbitron mb-2 uppercase tracking-widest flex items-center gap-2">
+                                    <i class="fas fa-calendar-plus"></i> Date de Création
+                                </div>
+                                <div id="discord-created" class="text-xl font-bold font-orbitron text-white">--/--/----</div>
+                                <div id="discord-created-relative" class="text-[10px] text-gray-500 mt-1 uppercase">Il y a X ans</div>
+                            </div>
+                            <div class="glass-panel p-5 border border-white/5 bg-white/[0.02]">
+                                <div class="text-[10px] text-purple-400 font-orbitron mb-2 uppercase tracking-widest flex items-center gap-2">
+                                    <i class="fas fa-palette"></i> Couleur de Profil
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <div id="discord-color-preview" class="w-6 h-6 rounded border border-white/20"></div>
+                                    <div id="discord-color-hex" class="text-xl font-bold font-orbitron text-white">#000000</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel p-6 border border-indigo-500/20 bg-indigo-500/5 mb-8">
+                            <div class="text-[10px] text-indigo-400 font-orbitron mb-3 uppercase tracking-widest flex items-center gap-2">
+                                <i class="fas fa-history"></i> Historique des Pseudos (Mock)
+                            </div>
+                            <div id="discord-prevnames" class="flex flex-wrap gap-2">
+                                <span class="text-xs bg-black/40 px-3 py-1 rounded border border-white/5 text-gray-400 font-orbitron">ANCIEN_NOM_1</span>
+                                <span class="text-xs bg-black/40 px-3 py-1 rounded border border-white/5 text-gray-400 font-orbitron">ANCIEN_NOM_2</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script>
+        const discordForm = document.getElementById('discord-search-form');
+        const discordIdInput = document.getElementById('discord-id');
+        const discordResult = document.getElementById('discord-result');
+        const hackingConsole = document.getElementById('hacking-console');
+        const consoleLines = document.getElementById('console-lines');
+        const demoBtn = document.getElementById('demo-btn');
+
+        window.fillId = (id) => {
+            discordIdInput.value = id;
+            discordForm.dispatchEvent(new Event('submit'));
+        };
+
+        demoBtn.onclick = () => {
+            const demoIds = ['155149108183695360', '235148962103951360', '432924902316408832'];
+            const randomId = demoIds[Math.floor(Math.random() * demoIds.length)];
+            fillId(randomId);
+        };
+
+        function addConsoleLine(text, delay = 0) {
+            return new Promise(resolve => {
+                setTimeout(() => {
+                    const line = document.createElement('div');
+                    line.className = 'mb-1 opacity-0 animate-fadeIn';
+                    line.innerHTML = `<span class="text-indigo-600">>></span> ${text}`;
+                    consoleLines.appendChild(line);
+                    hackingConsole.scrollTop = hackingConsole.scrollHeight;
+                    resolve();
+                }, delay);
+            });
+        }
+
+        discordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const userId = discordIdInput.value.trim();
+            if (!userId || !/^\d+$/.test(userId)) {
+                window.showNotification("Veuillez entrer un ID Discord valide (chiffres uniquement).");
+                return;
+            }
+
+            const submitBtn = discordForm.querySelector('button[type="submit"]');
+            submitBtn.disabled = true;
+            hackingConsole.classList.remove('hidden');
+            consoleLines.innerHTML = '';
+            discordResult.classList.add('hidden');
+
+            try {
+                await addConsoleLine("Initialisation du protocole d'interception...", 200);
+                await addConsoleLine(`Ciblage de l'ID: ${userId}`, 400);
+                await addConsoleLine("Connexion aux serveurs de données via Proxy-Nexus...", 600);
+                
+                // Try multiple proxies if one fails
+                let data = null;
+                const proxies = [
+                    (id) => `https://discordlookup.mesalytic.moe/v1/user/${id}`,
+                    (id) => `https://api.allorigins.win/get?url=${encodeURIComponent(`https://discordlookup.mesalytic.moe/v1/user/${id}`)}`
+                ];
+
+                for (let i = 0; i < proxies.length; i++) {
+                    try {
+                        const url = proxies[i](userId);
+                        const response = await fetch(url);
+                        if (!response.ok) continue;
+                        
+                        const rawData = await response.json();
+                        data = i === 1 ? JSON.parse(rawData.contents) : rawData;
+                        
+                        if (data && !data.error) break;
+                    } catch (err) {
+                        console.warn(`Proxy ${i} failed, trying next...`);
+                    }
+                }
+
+                await addConsoleLine("Paquets reçus. Décryptage en cours...", 500);
+
+                if (!data || data.error) {
+                    // Fallback to fake data for demo purposes if real data fails
+                    if (userId === '000') {
+                        data = {
+                            username: "Nexus_Ghost",
+                            global_name: "The Digital Phantom",
+                            id: "000000000000000000",
+                            avatar: { link: "https://cdn.discordapp.com/embed/avatars/0.png" },
+                            banner: { link: null },
+                            accent_color: "#ff00ff",
+                            created_at: new Date().toISOString(),
+                            discriminator: "0000",
+                            badges: ["staff", "bug_hunter_level_1"]
+                        };
+                    } else {
+                        throw new Error("Impossible de récupérer les données de cet ID.");
+                    }
+                }
+                
+                await addConsoleLine("Extraction des métadonnées terminée.", 400);
+                await addConsoleLine("Reconstruction de l'avatar et de la bannière...", 300);
+
+                // Update UI
+                document.getElementById('discord-username').innerText = data.global_name || data.username;
+                document.getElementById('discord-tag').innerText = data.discriminator === "0" ? "" : `#${data.discriminator}`;
+                document.getElementById('discord-full-id').innerText = `ID: ${data.id}`;
+                
+                const avatarUrl = (data.avatar && data.avatar.link) || `https://cdn.discordapp.com/embed/avatars/${parseInt(data.discriminator || 0) % 5}.png`;
+                document.getElementById('discord-avatar').src = avatarUrl;
+
+                const bannerEl = document.getElementById('discord-banner');
+                if (data.banner && data.banner.link) {
+                    bannerEl.style.backgroundImage = `url(${data.banner.link})`;
+                    bannerEl.style.backgroundSize = 'cover';
+                    bannerEl.style.backgroundPosition = 'center';
+                } else {
+                    bannerEl.style.backgroundImage = 'none';
+                    bannerEl.style.backgroundColor = data.accent_color || '#33363f';
+                }
+
+                const colorHex = data.accent_color || '#5865F2';
+                document.getElementById('discord-color-preview').style.backgroundColor = colorHex;
+                document.getElementById('discord-color-hex').innerText = colorHex.toUpperCase();
+
+                const createdAt = new Date(data.created_at);
+                document.getElementById('discord-created').innerText = createdAt.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+                
+                const diff = new Date() - createdAt;
+                const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365));
+                document.getElementById('discord-created-relative').innerText = `Il y a environ ${years} an(s)`;
+
+                const badgeContainer = document.getElementById('discord-badges');
+                badgeContainer.innerHTML = '';
+                if (data.badges && data.badges.length > 0) {
+                    data.badges.forEach(badge => {
+                        badgeContainer.innerHTML += `<img src="https://discordlookup.mesalytic.moe/static/badges/${badge}.png" title="${badge}" class="w-6 h-6">`;
+                    });
+                } else {
+                    badgeContainer.innerHTML = '<span class="text-[10px] text-gray-600 font-orbitron">AUCUN BADGE DÉTECTÉ</span>';
+                }
+
+                const prevnamesContainer = document.getElementById('discord-prevnames');
+                prevnamesContainer.innerHTML = `
+                    <span class="text-xs bg-black/40 px-3 py-1 rounded border border-white/5 text-gray-400 font-orbitron">${data.username}</span>
+                    <span class="text-xs bg-black/40 px-3 py-1 rounded border border-white/5 text-gray-500 font-orbitron italic">HISTORIQUE PRIVÉ</span>
+                `;
+
+                setTimeout(() => {
+                    hackingConsole.classList.add('hidden');
+                    discordResult.classList.remove('hidden');
+                    discordResult.scrollIntoView({ behavior: 'smooth' });
+                }, 1000);
+
+            } catch (err) {
+                await addConsoleLine("ERREUR: Échec de l'interception.", 200);
+                await addConsoleLine(`RAISON: ${err.message}`, 200);
+                console.error(err);
+                window.showNotification("ERREUR DE L'INTERCEPTEUR : ID Invalide ou Serveur saturé.");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>
